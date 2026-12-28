@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>geo-seo-audit v0.4.2 | AI-Crawler, Sitemap &amp; llms.txt Auditor</title>
+  <meta name="description" content="Audit AI-crawler robots.txt access, whole-site XML sitemaps, CI/CD SEO gates, JSON-LD schema, and llmstxt.org compliance in 952 ms median via CLI or MCP server.">
+  <link rel="canonical" href="https://tlonaiagent-maker.github.io/geo-seo-audit/">
+  <link rel="alternate" hreflang="es-MX" href="https://tlonaiagent-maker.github.io/geo-seo-audit/es/">
+  <link rel="alternate" hreflang="en" href="https://tlonaiagent-maker.github.io/geo-seo-audit/">
+  <link rel="alternate" hreflang="x-default" href="https://tlonaiagent-maker.github.io/geo-seo-audit/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_MX">
+  <meta property="og:title" content="geo-seo-audit v0.4.2 | AI-Crawler, Sitemap &amp; llms.txt Auditor">
+  <meta property="og:description" content="Audit AI-crawler robots.txt access, whole-site XML sitemaps, CI/CD SEO gates, JSON-LD schema, and llmstxt.org compliance in 952 ms median via CLI or MCP server.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tlonaiagent-maker.github.io/geo-seo-audit/">
+  <meta property="og:image" content="https://tlonaiagent-maker.github.io/geo-seo-audit/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="geo-seo-audit v0.4.2 | AI-Crawler, Sitemap &amp; llms.txt Auditor">
+  <meta name="twitter:description" content="Audit AI-crawler robots.txt access, whole-site XML sitemaps, CI/CD SEO gates, JSON-LD schema, and llmstxt.org compliance in 952 ms median via CLI or MCP server.">
+  <meta name="twitter:image" content="https://tlonaiagent-maker.github.io/geo-seo-audit/og-card.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "geo-seo-audit",
+    "softwareVersion": "0.4.2",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Node.js 22+",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://tlonaiagent-maker.github.io/geo-seo-audit/",
+    "codeRepository": "https://github.com/tlonaiagent-maker/geo-seo-audit",
+    "image": "https://tlonaiagent-maker.github.io/geo-seo-audit/og-card.png",
+    "description": "Plain-HTTP CLI, CI regression gate, and MCP stdio server that audits AI-crawler robots.txt policies, whole-site XML sitemaps, JSON-LD schema, and llmstxt.org compliance.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Aitlon Studio",
+      "email": "tlonai.agent@gmail.com"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free CLI & MCP Server",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://tlonaiagent-maker.github.io/geo-seo-audit/#quickstart"
+      },
+      {
+        "@type": "Offer",
+        "name": "Done-for-you fix pack (MXN 499 IVA incluido, write to us)",
+        "price": "499",
+        "priceCurrency": "MXN",
+        "availability": "https://schema.org/InStock",
+        "url": "mailto:tlonai.agent@gmail.com"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does geo-seo-audit use headless browsers, proxies, or telemetry?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. geo-seo-audit runs locally on Node.js 22+ over plain HTTP with cheerio as its only runtime dependency. It uses zero headless browsers, zero proxies, and zero analytics telemetry."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which AI crawlers are checked in /robots.txt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "geo-seo-audit evaluates explicit and wildcard directives for six AI crawlers: GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, and CCBot."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the free GitHub Actions CI gate work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pass --fail-under and --fail-on-ai-block to exit with code 3 whenever a site drops below your target score or blocks any of the six tracked AI bots at root."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get notified about Pro or order the done-for-you fix pack?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to tlonai.agent@gmail.com."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-dark); }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .lang-current { color: var(--accent-dark); font-weight: 700; }
+    .lang-switch a { color: var(--accent-dark); text-decoration: underline; }
+    .hero {
+      padding: 56px 0 40px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.18;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0 0 24px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: #cbd5e1;
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .stat span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    section { padding: 36px 0; }
+    h2 {
+      font-size: 1.55rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 20px;
+      max-width: 740px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .card li { margin-bottom: 6px; }
+    .pricing-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pricing-card.featured {
+      border: 2px solid var(--accent);
+    }
+    .price {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 8px 0 4px;
+      color: var(--ink);
+    }
+    .price-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    pre {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 12px 0 0;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    p code, li code, td code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+    .es-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 36px 0;
+      margin-top: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer h3 {
+      color: var(--ink);
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+    .footnote {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">geo-seo-audit v0.4.2</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#checks">Checks</a>
+        <a href="#sitemap-ci">Sitemap &amp; CI</a>
+        <a href="#samples">Samples</a>
+        <a href="./benchmark-2026.html">30-Site Study</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#espanol">Espanol (MX)</a>
+        <a href="#policies">Policies</a>
+        <span class="lang-switch" aria-label="Language">
+          <span class="lang-current" aria-current="page">English</span>
+          <a href="./es/" hreflang="es-MX" lang="es-MX">ES (México)</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <span class="badge">v0.4.2 &middot; Node.js 22+ CLI, CI Gate &amp; 3-Tool MCP Server &middot; Plain HTTP &middot; Zero Proxies</span>
+      <h1>Technical AI-Crawler, Whole-Site Sitemap &amp; llms.txt Audits in 952 ms</h1>
+      <p class="lead">
+        <code>geo-seo-audit</code> checks what technical SEO teams and AI search engines actually fetch:
+        your <code>/robots.txt</code> AI-bot access matrix, whole-site <code>--from-sitemap</code> crawl defects,
+        CI/CD regression gates (<code>--fail-under</code>, <code>--fail-on-ai-block</code>), JSON-LD entity schema,
+        and <code>llmstxt.org</code> spec compliance. No headless browser bloat and no monthly SaaS subscription.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:tlonai.agent@gmail.com">Pro coming soon or fix pack (MXN 499 IVA): write to tlonai.agent@gmail.com</a>
+        <a class="btn btn-secondary" href="#quickstart">Run Free CLI / CI Gate</a>
+        <a class="btn btn-secondary" href="./samples/sitemap-audit-en.html">View Sitemap Crawl Sample</a>
+        <a class="btn btn-secondary" href="./benchmark-2026.html">Read 30-Site Global + MX Study</a>
+      </div>
+
+      <div class="stats" aria-label="Verified benchmark metrics">
+        <div class="stat">
+          <strong>28 / 30 (93.3%)</strong>
+          <span>Global + Mexico sites fetched cleanly over plain HTTP (2 WAF blocks reported honestly)</span>
+        </div>
+        <div class="stat">
+          <strong>952 ms</strong>
+          <span>Median single-site latency across the 30-site Global + MX benchmark</span>
+        </div>
+        <div class="stat">
+          <strong>14.4 pts</strong>
+          <span>Verified Global vs. Mexico GEO score gap (83.3 Global vs. 68.9 MX)</span>
+        </div>
+        <div class="stat">
+          <strong>1 dep</strong>
+          <span>Only <code>cheerio</code>; zero headless browsers, zero proxies, zero telemetry</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="checks">
+      <h2>What geo-seo-audit Inspects</h2>
+      <p class="section-sub">
+        Every audit runs five parallel plain-HTTP checks and outputs transparent 0 to 100 GEO, SEO, and overall scores.
+        <code>/llms.txt</code> is checked and generated to the <code>llmstxt.org</code> Markdown spec as a practical documentation asset alongside core technical crawlability, not as a ranking gimmick.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>AI-Crawler robots.txt Matrix</h3>
+          <p>Evaluates explicit allow and disallow directives for <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code>, and <code>CCBot</code>, plus declared sitemaps.</p>
+        </div>
+        <div class="card">
+          <h3>Plain-HTML Technical SEO</h3>
+          <p>Audits raw HTTP status, response latency, <code>&lt;title&gt;</code>, meta description, canonical URL, <code>lang</code> attribute, <code>&lt;h1&gt;</code> structure, Open Graph, Twitter Cards, and internal navigation links.</p>
+        </div>
+        <div class="card">
+          <h3>XML Sitemap &amp; JSON-LD Schema</h3>
+          <p>Validates <code>/sitemap.xml</code> (or robots-declared sitemaps) for <code>urlset</code>/<code>sitemapindex</code> XML integrity and sampled URL count, and parses homepage JSON-LD blocks for valid syntax and schema types.</p>
+        </div>
+        <div class="card">
+          <h3>llmstxt.org Spec Check &amp; Export</h3>
+          <p>Detects <code>/llms.txt</code> and <code>/llms-full.txt</code> while rejecting HTML soft-404 pages, checks spec headings and links, and exports a clean draft plus <code>/robots.txt</code> patch in Pro mode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sitemap-ci">
+      <h2>New in v0.4.0: Whole-Site <code>--from-sitemap</code> &amp; GitHub Actions CI Gate</h2>
+      <p class="section-sub">
+        Audit an entire site straight from <code>/sitemap.xml</code> in one command, or add a zero-dependency CI check so deploys never accidentally block AI crawlers or drop technical SEO scores.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Whole-Site Sitemap Crawl (Pro)</h3>
+          <p>
+            Automatically reads <code>&lt;urlset&gt;</code> and up to 5 <code>&lt;sitemapindex&gt;</code> child sitemaps (strictly same-origin, up to 250 pages) to catch duplicate <code>&lt;title&gt;</code> tags, duplicate meta descriptions, missing H1/canonical/JSON-LD, slow pages (&gt; 2s), and non-200 links.
+          </p>
+          <p style="margin-top: 12px;">
+            <a href="./samples/sitemap-audit-en.html">Open live 15-page sitemap report (cliento.mx) &rarr;</a>
+          </p>
+        </div>
+        <div class="card">
+          <h3>GitHub Actions CI Regression Gate (Free)</h3>
+          <p>
+            Add <code>--fail-under 80 --fail-on-ai-block</code> to fail builds with exit code <code>3</code> if your score regresses or <code>/robots.txt</code> disallows <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code>, or <code>CCBot</code>.
+          </p>
+          <pre><code>npx -y geo-seo-audit https://example.com \
+  --fail-under 80 \
+  --fail-on-ai-block</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples">
+      <h2>Real Generated Output Samples</h2>
+      <p class="section-sub">
+        Every sample below was generated directly by <code>geo-seo-audit</code> from real live fetches on 2026-12-26.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Whole-Site Sitemap HTML Report (v0.4.0)</h3>
+          <p>Live 15-page <code>--from-sitemap</code> crawl of <code>cliento.mx</code> (105 URLs discovered, 15/15 HTTP 200, 394 ms median, Overall Site 74/100, caught missing JSON-LD on subpage).</p>
+          <p style="margin-top: 12px;"><a href="./samples/sitemap-audit-en.html">Open sitemap-audit-en.html &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>English White-Label HTML Report</h3>
+          <p>Standalone HTML audit generated for <code>polar.sh</code> (GEO 100, SEO 100, Overall 100, 46 sitemap URLs, 5 explicit AI bot allows).</p>
+          <p style="margin-top: 12px;"><a href="./samples/report-en.html">Open report-en.html &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Spanish Client HTML Report (MX / LatAm)</h3>
+          <p>Standalone Spanish report generated for <code>bitso.com</code> (GEO 68, SEO 67, Overall 68, 1,576 sitemap URLs, missing JSON-LD flagged).</p>
+          <p style="margin-top: 12px;"><a href="./samples/report-es.html">Open report-es.html &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Spec-Compliant llms.txt Draft</h3>
+          <p>Generated <code>llmstxt.org</code> Markdown draft for <code>polar.sh</code> with H1 title, summary blockquote, core pages, and technical discovery links.</p>
+          <p style="margin-top: 12px;"><a href="./samples/llms.txt">Open llms.txt &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark">
+      <h2>Verified Plain-HTTP Benchmarks (20-Site &amp; 30-Site Global + Mexico Study)</h2>
+      <p class="section-sub">
+        Recorded on 2026-12-26 with concurrency 4 and 12s timeout across Global SaaS/e-commerce and Mexico domains (zero proxies).
+        Our full 30-site Global + Mexico study (28/30 fetched, 952 ms median, 86.7% Global vs 53.8% Mexico <code>/llms.txt</code> adoption) is published at
+        <a href="./benchmark-2026.html"><strong>benchmark-2026.html &rarr;</strong></a>.
+        Selected rows from <code>BENCHMARK.md</code>:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Category</th>
+              <th>Latency</th>
+              <th>GEO</th>
+              <th>SEO</th>
+              <th>AI Bots Allowed</th>
+              <th>Sitemap URLs</th>
+              <th>JSON-LD Types</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>polar.sh</code></td>
+              <td>SaaS / Dev</td>
+              <td>1,302 ms</td>
+              <td>100</td>
+              <td>100</td>
+              <td>6/6 (5 explicit)</td>
+              <td>46</td>
+              <td>Organization, WebSite</td>
+            </tr>
+            <tr>
+              <td><code>cloudflare.com</code></td>
+              <td>SaaS / Dev</td>
+              <td>1,016 ms</td>
+              <td>100</td>
+              <td>100</td>
+              <td>6/6 (4 explicit)</td>
+              <td>8</td>
+              <td>Organization, WebSite, WebPage</td>
+            </tr>
+            <tr>
+              <td><code>anthropic.com</code></td>
+              <td>SaaS / AI</td>
+              <td>1,017 ms</td>
+              <td>60</td>
+              <td>100</td>
+              <td>6/6</td>
+              <td>651</td>
+              <td>Organization</td>
+            </tr>
+            <tr>
+              <td><code>konfio.mx</code></td>
+              <td>MX / LatAm</td>
+              <td>979 ms</td>
+              <td>90</td>
+              <td>93</td>
+              <td>6/6</td>
+              <td>1,620</td>
+              <td>Corporation</td>
+            </tr>
+            <tr>
+              <td><code>clip.mx</code></td>
+              <td>MX / LatAm</td>
+              <td>1,753 ms</td>
+              <td>90</td>
+              <td>100</td>
+              <td>6/6</td>
+              <td>502</td>
+              <td>Organization, FinancialService</td>
+            </tr>
+            <tr>
+              <td><code>bitso.com</code></td>
+              <td>MX / LatAm</td>
+              <td>592 ms</td>
+              <td>68</td>
+              <td>67</td>
+              <td>6/6</td>
+              <td>1,576</td>
+              <td>None</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quick Start: CLI &amp; MCP Server</h2>
+      <p class="section-sub">Requires Node.js 22 or newer. Run a free audit in one command or wire it into Claude Desktop, Cursor, or Windsurf.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>CLI Usage (npx)</h3>
+          <pre><code># Free single-site audit &amp; CI regression gate (exit code 3 on failure)
+npx -y geo-seo-audit https://example.com
+npx -y geo-seo-audit https://example.com --fail-under 80 --fail-on-ai-block
+
+# Print copy-paste MCP config JSON (claude, cursor, vscode, windsurf)
+npx -y geo-seo-audit --mcp-config claude
+
+# Pro commands (--from-sitemap, --batch, --pack-dir) are coming soon.</code></pre>
+        </div>
+        <div class="card">
+          <h3>MCP Config (Claude, Cursor, Windsurf)</h3>
+          <pre><code>{
+  "mcpServers": {
+    "geo-seo-audit": {
+      "command": "npx",
+      "args": ["-y", "geo-seo-audit", "--mcp"]
+    }
+  }
+}</code></pre>
+          <p style="margin-top: 12px;">
+            Exposes <code>audit_site_geo_seo</code> (free), <code>generate_llms_txt</code> (free preview), and <code>audit_sitemap_geo_seo</code> (free up to 3 pages). Pro output is coming soon.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Free Today, Pro Soon</h2>
+      <p class="section-sub">Start free on npm and MCP. Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
+      <div class="grid">
+        <div class="card pricing-card">
+          <div>
+            <h3>Free CLI &amp; MCP</h3>
+            <div class="price">$0</div>
+            <div class="price-note">MXN 0 &middot; MIT License</div>
+            <ul>
+              <li>Single-URL GEO + technical SEO audit</li>
+              <li>CI/CD regression gates (<code>--fail-under</code>, <code>--fail-on-ai-block</code>) + GitHub Actions template</li>
+              <li>6-bot AI crawler <code>robots.txt</code> matrix, sitemap, JSON-LD &amp; <code>llms.txt</code> check</li>
+              <li>Terminal, JSON, Markdown, and MCP stdio server</li>
+            </ul>
+          </div>
+          <p style="margin-top: 18px;"><a class="btn btn-secondary" href="#quickstart">Use via npx</a></p>
+        </div>
+
+        <div class="card pricing-card featured">
+          <div>
+            <h3>Pro &amp; Done-for-You Fix Pack</h3>
+            <div class="price">MXN 499</div>
+            <div class="price-note">IVA incluido &middot; Done-for-you fix pack</div>
+            <p style="margin-top: 12px;">Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
+          </div>
+          <p style="margin-top: 18px;"><a class="btn btn-primary" href="mailto:tlonai.agent@gmail.com">Email tlonai.agent@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="espanol">
+      <div class="es-box">
+        <h2>Auditoria GEO y SEO Tecnico para Mexico y LatAm</h2>
+        <p>
+          Revisa si ChatGPT, Claude, Perplexity y Google AI pueden rastrear tu sitio web sin bloqueos en <code>/robots.txt</code>,
+          valida tu <code>/sitemap.xml</code>, metadatos HTML y datos estructurados JSON-LD, y recibe tu archivo <code>/llms.txt</code> listo para publicar.
+        </p>
+        <ul>
+          <li><strong>Gratis en tu terminal:</strong> <code>npx -y geo-seo-audit https://tusitio.mx --lang es</code></li>
+          <li><strong>Ver muestra real en espanol:</strong> <a href="./samples/report-es.html">Reporte HTML de bitso.com</a></li>
+          <li><strong>Versión Pro próximamente y paquete listo para subir:</strong> Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), <a href="mailto:tlonai.agent@gmail.com">escríbenos a tlonai.agent@gmail.com</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="policies">
+    <div class="wrap">
+      <div class="policy-grid">
+        <div>
+          <h3>Pro &amp; Fix Pack</h3>
+          <p>
+            Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.
+          </p>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <p>
+            Questions about the free CLI or the fix pack? Email
+            <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.
+          </p>
+        </div>
+        <div>
+          <h3>Privacy &amp; Telemetry</h3>
+          <p>
+            <code>geo-seo-audit</code> runs locally on your machine over plain HTTP with zero analytics or usage telemetry.
+            This free launch build has no license check configured and sends no license data.
+          </p>
+        </div>
+        <div>
+          <h3>Support &amp; Source</h3>
+          <p>
+            Email: <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a><br>
+            GitHub: <a href="https://github.com/tlonaiagent-maker/geo-seo-audit">github.com/tlonaiagent-maker/geo-seo-audit</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footnote">
+        <span>geo-seo-audit v0.4.2 &middot; MIT License &middot; Aitlon Studio</span>
+        <span>Study &amp; samples: <a href="./benchmark-2026.html">30-Site Benchmark</a> &middot; <a href="./samples/sitemap-audit-en.html">Sitemap HTML</a> &middot; <a href="./samples/report-en.html">EN HTML</a> &middot; <a href="./samples/report-es.html">ES HTML</a> &middot; <a href="./samples/llms.txt">llms.txt</a></span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (_err) {
+          return false;
+        }
+      }
+      document.querySelectorAll('pre > code').forEach(function (codeEl) {
+        var pre = codeEl.parentElement;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy command snippet');
+        btn.addEventListener('click', function () {
+          copyText(codeEl.textContent || '').then(function () {
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+          });
+        });
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+</body>
+</html>

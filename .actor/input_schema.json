@@ -1,0 +1,59 @@
+{
+  "$schema": "https://apify.com/schemas/v1/input.ide.json",
+  "title": "GEO & Technical SEO Auditor",
+  "description": "Audit public websites for AI Search (GEO), llms.txt, AI-crawler robots.txt policy, sitemap.xml, JSON-LD, and core technical SEO over plain HTTP only. Zero proxies and zero headless browsers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "sectionCaption": "Target Websites",
+      "sectionDescription": "List of public website URLs or domains to audit.",
+      "title": "Website URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "List of 1 to 250 public website URLs or domains (for example example.com or https://stripe.com).",
+      "minItems": 1,
+      "maxItems": 250,
+      "example": ["example.com", "https://stripe.com"]
+    },
+    "includeGeneratedLlmsTxt": {
+      "sectionCaption": "Generators",
+      "sectionDescription": "Optional ready-to-upload outputs built from real fetched site data.",
+      "title": "Generate llms.txt draft",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Attach a generated llmstxt.org-compliant llms.txt draft and robots.txt AI-bot patch to each dataset item.",
+      "default": true
+    },
+    "lang": {
+      "title": "Report language",
+      "type": "string",
+      "editor": "select",
+      "description": "Language for recommendations and optional summary report.",
+      "default": "en",
+      "enum": ["en", "es"],
+      "enumTitles": ["English", "Spanish (Mexico / LatAm)"]
+    },
+    "concurrency": {
+      "sectionCaption": "Performance",
+      "sectionDescription": "Keep concurrency low to stay polite to target hosts.",
+      "title": "Concurrency",
+      "type": "integer",
+      "editor": "number",
+      "description": "Number of websites audited in parallel (1 to 5).",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "timeoutSecs": {
+      "title": "Timeout per request (seconds)",
+      "type": "integer",
+      "editor": "number",
+      "description": "Abort each plain-HTTP request after this many seconds.",
+      "default": 12,
+      "minimum": 3,
+      "maximum": 30
+    }
+  },
+  "required": ["urls"]
+}

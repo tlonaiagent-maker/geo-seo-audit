@@ -1,0 +1,67 @@
+# geo-seo-audit v0.4.2 (Full Reference)
+
+> Plain-HTTP AI-crawler robots.txt, whole-site XML sitemap, JSON-LD schema, CI regression gate, and llmstxt.org technical SEO auditor and MCP stdio server built for Node.js 22+ with only one runtime dependency (`cheerio`).
+
+## Overview
+
+`geo-seo-audit` audits public websites over plain HTTP without headless browsers, proxies, or analytics telemetry. Every run checks `/robots.txt` for six AI crawlers (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `CCBot`), validates `/sitemap.xml` (both `urlset` and `sitemapindex`), parses JSON-LD structured data, checks HTML SEO metadata, and validates `/llms.txt` and `/llms-full.txt` against `llmstxt.org`.
+
+- Landing page: https://tlonaiagent-maker.github.io/geo-seo-audit/
+- 30-site Global + Mexico study: https://tlonaiagent-maker.github.io/geo-seo-audit/benchmark-2026.html
+- GitHub repository: https://github.com/tlonaiagent-maker/geo-seo-audit
+- License: MIT
+- Support email: tlonai.agent@gmail.com
+
+## CLI Flags & Usage
+
+```bash
+# Free single-site audit
+npx -y geo-seo-audit https://example.com
+
+# Free CI/CD regression gate (exits with code 3 on failure)
+npx -y geo-seo-audit https://example.com --fail-under 80 --fail-on-ai-block
+
+# Free Spanish terminal output
+npx -y geo-seo-audit https://tusitio.mx --lang es
+
+# Start local MCP stdio server
+npx -y geo-seo-audit --mcp
+```
+
+Key flags:
+- `--json`: emit machine-readable JSON output.
+- `--lang en|es`: switch terminal and generated report language (English or Spanish).
+- `--fail-under <0-100>`: free CI gate; exits with code `3` if overall score is below threshold.
+- `--fail-on-ai-block`: free CI gate; exits with code `3` if any of the 6 tracked AI bots is disallowed at root.
+- `--from-sitemap`: Pro whole-site crawl (coming soon).
+- `--max-pages <n>`: maximum pages to crawl in `--from-sitemap` mode (coming soon).
+- `--batch <file>`: Pro batch mode (coming soon).
+- `--out-html <file>`, `--out-csv <file>`, `--out-md <file>`, `--out-robots <file>`: Pro file exports (coming soon).
+- `--pack-dir <dir>`: Pro client delivery folder (coming soon).
+- `--brand <name>`: white-label brand header for Pro exports (coming soon).
+- `--pro-key <key>`: reserved for the coming Pro version; no license keys are issued today.
+- `--verify-key`: validates a Pro key without a target URL (reserved for the coming Pro version).
+- `--mcp-config [claude|cursor|vscode|windsurf]`: prints copy-paste MCP config JSON with a fixed key placeholder.
+- `--mcp`: starts MCP stdio JSON-RPC server.
+
+## MCP Server Tools
+
+- `audit_site_geo_seo`: Free tool that audits a single public URL and returns GEO score, SEO score, overall score, 6-bot AI crawler matrix, sitemap status, JSON-LD types, and `llms.txt` compliance.
+- `generate_llms_txt`: Free preview of `llms.txt` generation and `/robots.txt` patch.
+- `audit_sitemap_geo_seo`: Discovers and audits same-origin pages from `/sitemap.xml` (free for up to 3 pages; Pro up to 250 pages is coming soon).
+
+## Verified Benchmark Metrics (2026-12-26)
+
+30-site Global + Mexico plain-HTTP study (15 Global + 15 Mexico, collected 2026-12-26 with `v0.3.0`, concurrency 4, 12 s timeout, zero proxies):
+- Fetch success: 28 / 30 (93.3%: 15/15 Global, 13/15 Mexico; 2 WAF blocks on `unam.mx` and `bind.com.mx` reported honestly).
+- Median single-site latency: 952 ms (803 ms Global, 1,203 ms Mexico).
+- Mean GEO score: 83.3 Global vs 68.9 Mexico (14.4-point gap).
+- `/llms.txt` adoption: 86.7% Global (13/15) vs 53.8% Mexico (7/13).
+- `/llms-full.txt` adoption: 53.3% Global (8/15) vs 0.0% Mexico (0/13).
+- Valid XML sitemap: 100.0% Global (15/15) vs 76.9% Mexico (10/13).
+- Live v0.4.0 `--from-sitemap` sample (`cliento.mx`): 105 URLs discovered, 15/15 HTTP 200, 394 ms median, Overall Site 74/100.
+
+## Pro Version & Fix Pack
+
+1. **Free CLI & MCP (`USD 0`, MIT License):** Single-URL audit, free CI gates (`--fail-under`, `--fail-on-ai-block`), 6-bot AI matrix, JSON/Markdown/MCP output.
+2. **Pro & Done-for-You Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to tlonai.agent@gmail.com (mailto:tlonai.agent@gmail.com).

@@ -1,0 +1,61 @@
+{
+  "name": "geo-seo-audit",
+  "version": "0.4.2",
+  "type": "module",
+  "mcpName": "io.github.tlonaiagent-maker/geo-seo-audit",
+  "description": "Plain-HTTP AI Search (GEO), AI-crawler robots.txt, JSON-LD, XML sitemap, and llms.txt technical SEO auditor + generator with Pro licensing coming soon, MCP stdio server, and bilingual EN/ES HTML reports.",
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "geo-seo-audit": "./bin/geo-seo-audit.js"
+  },
+  "main": "./src/auditor.js",
+  "exports": {
+    ".": "./src/auditor.js",
+    "./config": "./src/config.js",
+    "./generators": "./src/generators.js",
+    "./license": "./src/license.js",
+    "./mcp": "./src/mcp-server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  },
+  "scripts": {
+    "start": "node bin/geo-seo-audit.js",
+    "mcp": "node bin/geo-seo-audit.js --mcp",
+    "apify": "node src/apify-main.js",
+    "test": "node --test tests/*.test.js",
+    "benchmark": "node scripts/benchmark.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tlonaiagent-maker/geo-seo-audit.git"
+  },
+  "homepage": "https://tlonaiagent-maker.github.io/geo-seo-audit/",
+  "bugs": {
+    "url": "https://github.com/tlonaiagent-maker/geo-seo-audit/issues"
+  },
+  "keywords": [
+    "geo",
+    "seo",
+    "aeo",
+    "llms-txt",
+    "ai-search",
+    "robots-txt",
+    "json-ld",
+    "sitemap",
+    "mcp",
+    "mcp-server",
+    "audit",
+    "cli"
+  ],
+  "author": "Team agy (Aitlon Studio)",
+  "license": "MIT"
+}

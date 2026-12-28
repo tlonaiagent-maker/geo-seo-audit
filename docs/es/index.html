@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditoría GEO y SEO Técnico en México | geo-seo-audit</title>
+  <meta name="description" content="Auditoría GEO y SEO técnico en México: matriz de bots de IA en robots.txt, sitemap XML, JSON-LD y /llms.txt listo para publicar. Versión Pro próximamente.">
+  <link rel="canonical" href="https://tlonaiagent-maker.github.io/geo-seo-audit/es/">
+  <link rel="alternate" hreflang="es-MX" href="https://tlonaiagent-maker.github.io/geo-seo-audit/es/">
+  <link rel="alternate" hreflang="en" href="https://tlonaiagent-maker.github.io/geo-seo-audit/">
+  <link rel="alternate" hreflang="x-default" href="https://tlonaiagent-maker.github.io/geo-seo-audit/">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Auditoría GEO y SEO Técnico en México | geo-seo-audit">
+  <meta property="og:description" content="Auditoría GEO y SEO técnico en México: matriz de bots de IA en robots.txt, sitemap XML, JSON-LD y /llms.txt listo para publicar. Versión Pro próximamente.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tlonaiagent-maker.github.io/geo-seo-audit/es/">
+  <meta property="og:image" content="https://tlonaiagent-maker.github.io/geo-seo-audit/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Auditoría GEO y SEO Técnico en México | geo-seo-audit">
+  <meta name="twitter:description" content="Auditoría GEO y SEO técnico en México: matriz de bots de IA en robots.txt, sitemap XML, JSON-LD y /llms.txt listo para publicar. Versión Pro próximamente.">
+  <meta name="twitter:image" content="https://tlonaiagent-maker.github.io/geo-seo-audit/og-card.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "geo-seo-audit",
+    "softwareVersion": "0.4.2",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Node.js 22+",
+    "inLanguage": "es-MX",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://tlonaiagent-maker.github.io/geo-seo-audit/es/",
+    "codeRepository": "https://github.com/tlonaiagent-maker/geo-seo-audit",
+    "image": "https://tlonaiagent-maker.github.io/geo-seo-audit/og-card.png",
+    "description": "Auditor GEO y SEO técnico por HTTP simple para México y LatAm: matriz de bots de IA en robots.txt, sitemap XML, JSON-LD, llms.txt y puerta de regresión en CI.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Aitlon Studio",
+      "email": "tlonai.agent@gmail.com"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "CLI y MCP gratis",
+        "price": "0",
+        "priceCurrency": "MXN",
+        "availability": "https://schema.org/InStock",
+        "url": "https://tlonaiagent-maker.github.io/geo-seo-audit/es/#top"
+      },
+      {
+        "@type": "Offer",
+        "name": "Paquete listo para subir (MXN 499 IVA incluido, escríbenos)",
+        "price": "499",
+        "priceCurrency": "MXN",
+        "availability": "https://schema.org/InStock",
+        "url": "mailto:tlonai.agent@gmail.com"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo recibo el paquete listo para subir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a tlonai.agent@gmail.com. Incluye reporte HTML en español, llms.txt, parche para robots.txt y notas de entrega."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo coordino el paquete listo para subir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Escríbenos a tlonai.agent@gmail.com para coordinar tu paquete por MXN 499 IVA incluido, pago único. No hay suscripciones ni cargos recurrentes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Emiten factura fiscal o CFDI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Por ahora trabajamos con RFC personal mexicano y recibo de pago. Todavía no generamos CFDI automático. Si necesitas factura, escríbenos antes de pagar a tlonai.agent@gmail.com para revisar tu caso."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Necesitan contraseñas o acceso privado a mi sitio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Solo necesitamos URLs públicas. El análisis usa HTTP simple, sin navegadores headless, sin proxies y sin evadir bloqueos anti-bot."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿La auditoría garantiza mejores posiciones en buscadores?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Publicar /llms.txt y corregir SEO técnico ayuda al descubrimiento, pero no garantiza posiciones en buscadores. Para dudas sobre el paquete listo para subir, escríbenos a tlonai.agent@gmail.com."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-dark); }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .lang-current {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .lang-switch a {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+    .hero {
+      padding: 56px 0 40px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.18;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0 0 24px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: #cbd5e1;
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .pay-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .stat span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    section { padding: 36px 0; }
+    h2 {
+      font-size: 1.55rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 20px;
+      max-width: 760px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .card li { margin-bottom: 6px; }
+    .pricing-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pricing-card.featured {
+      border: 2px solid var(--accent);
+    }
+    .price {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 8px 0 4px;
+      color: var(--ink);
+    }
+    .price-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    pre {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 12px 0 0;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+    p code, li code, td code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .faq-item h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 36px 0;
+      margin-top: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer h3 {
+      color: var(--ink);
+      font-size: 1rem;
+      margin: 0 0 6px;
+    }
+    .footnote {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .field textarea { min-height: 112px; resize: vertical; }
+    button.btn { cursor: pointer; font-family: inherit; }
+    .order-preview { white-space: pre-wrap; }
+    @media (max-width: 640px) {
+      .hero { padding-top: 34px; }
+      .nav-links { gap: 10px; }
+      .lang-switch { padding-left: 0; border-left: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">geo-seo-audit v0.4.2</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#prueba-mx">Prueba MX</a>
+        <a href="#muestras">Muestras</a>
+        <a href="#precios">Precios</a>
+        <a href="#enviar-urls">Enviar URLs</a>
+        <a href="#preguntas">Preguntas</a>
+        <span class="lang-switch" aria-label="Idioma">
+          <span class="lang-current" aria-current="page">ES (México)</span>
+          <a href="../" hreflang="en" lang="en">English</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <span class="badge">v0.4.2 &middot; Node.js 22+ &middot; HTTP simple &middot; Cero proxies &middot; Cero CDNs</span>
+      <h1>Auditoría GEO y SEO técnico para México y LatAm</h1>
+      <p class="lead">
+        <code>geo-seo-audit</code> revisa lo que los motores de IA y los buscadores realmente rastrean:
+        la matriz de bots de IA en tu <code>/robots.txt</code>, defectos de tu <code>/sitemap.xml</code> completo,
+        JSON-LD, metadatos HTML y el cumplimiento del estándar <code>llmstxt.org</code>.
+        Sin navegadores headless, sin proxies y sin suscripciones mensuales.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:tlonai.agent@gmail.com">Paquete listo para subir (MXN 499 IVA incluido): escríbenos</a>
+        <a class="btn btn-secondary" href="#muestras">Ver muestras reales</a>
+      </div>
+      <p class="pay-note">
+        Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.
+      </p>
+      <pre><code>npx -y geo-seo-audit https://tusitio.mx --lang es</code></pre>
+      <div class="stats" aria-label="Métricas verificadas en México">
+        <div class="stat">
+          <strong>28 / 30 (93.3%)</strong>
+          <span>Sitios rastreados por HTTP simple en el benchmark Global + México (2 bloqueos WAF reportados con honestidad)</span>
+        </div>
+        <div class="stat">
+          <strong>952 ms</strong>
+          <span>Mediana de latencia por sitio en el benchmark de 30 sitios</span>
+        </div>
+        <div class="stat">
+          <strong>13 / 15</strong>
+          <span>Sitios mexicanos rastreados limpios por HTTP simple (86.7%)</span>
+        </div>
+        <div class="stat">
+          <strong>14 / 22</strong>
+          <span>Objetivos MX/LatAm con defectos corregibles en la prueba viva Wave 1 + Wave 2</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="que-revisa">
+      <h2>Qué revisa geo-seo-audit</h2>
+      <p class="section-sub">
+        Cada auditoría ejecuta revisiones HTTP simples en paralelo y entrega puntajes transparentes de 0 a 100 en GEO, SEO técnico y puntaje general.
+        También revisa <code>/llms.txt</code> como activo de documentación técnica, no como truco de posicionamiento.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Matriz de bots de IA en robots.txt</h3>
+          <p>Evalúa reglas explícitas y comodín para <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code> y <code>CCBot</code>, además de los sitemaps declarados.</p>
+        </div>
+        <div class="card">
+          <h3>SEO técnico en HTML simple</h3>
+          <p>Audita estado HTTP, latencia, <code>&lt;title&gt;</code>, meta descripción, URL canónica, atributo <code>lang</code>, <code>&lt;h1&gt;</code>, Open Graph, Twitter Cards y enlaces internos.</p>
+        </div>
+        <div class="card">
+          <h3>Sitemap XML y JSON-LD</h3>
+          <p>Valida <code>/sitemap.xml</code> o sitemaps declarados en robots para integridad XML y conteo de URLs, y revisa bloques JSON-LD del inicio por sintaxis y tipos de schema.</p>
+        </div>
+        <div class="card">
+          <h3>Estándar llms.txt y exportación</h3>
+          <p>Detecta <code>/llms.txt</code> y <code>/llms-full.txt</code>, rechaza soft-404 HTML, valida encabezados del estándar y exporta borrador de <code>/llms.txt</code> más parche de <code>/robots.txt</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="prueba-mx">
+      <h2>Prueba viva en México y LatAm</h2>
+      <p class="section-sub">
+        Todos los números vienen de auditorías HTTP públicas ejecutadas el 2026-12-26 con el motor de este repositorio. Los datos crudos están publicados para revisión.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Benchmark de 30 sitios (Global + México)</h3>
+          <p>
+            28 de 30 sitios rastreados limpios (93.3%), mediana de 952 ms por sitio y 13 de 15 sitios mexicanos rastreados (86.7%).
+            La brecha de GEO entre Global y México fue de 14.4 puntos (83.3 contra 68.9).
+          </p>
+          <p style="margin-top: 12px;"><a href="../benchmark-2026.html">Abrir el estudio de 30 sitios &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Rastreo real de sitemap en cliento.mx</h3>
+          <p>
+            15 páginas auditadas con <code>--from-sitemap</code> de 105 URLs descubiertas: 15/15 respondieron HTTP 200, mediana de 394 ms y puntaje general del sitio de 74/100.
+            El rastreo detectó JSON-LD faltante en una subpágina.
+          </p>
+          <p style="margin-top: 12px;"><a href="../samples/sitemap-audit-en.html">Ver reporte de sitemap de cliento.mx &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Wave 1 + Wave 2: 22 objetivos MX/LatAm</h3>
+          <p>
+            10 agencias mexicanas (Wave 1) y 12 sitios MX/LatAm de e-commerce y SaaS (Wave 2): 22 objetivos auditados en vivo y 14 con defectos corregibles.
+            Casos reales: <code>carnesgusi.com</code> con 44/100 y <code>makora.mx</code> con 52/100.
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sitio MX verificado</th>
+              <th>Segmento</th>
+              <th>Puntaje general</th>
+              <th>GEO</th>
+              <th>SEO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>clip.mx</code></td><td>Fintech MX</td><td>95/100</td><td>90/100</td><td>100/100</td></tr>
+            <tr><td><code>konfio.mx</code></td><td>Fintech MX</td><td>92/100</td><td>90/100</td><td>93/100</td></tr>
+            <tr><td><code>jdigital.mx</code></td><td>Agencia digital MX</td><td>95/100</td><td>90/100</td><td>100/100</td></tr>
+            <tr><td><code>cliento.mx</code></td><td>Agencia SEO MX</td><td>75/100</td><td>58/100</td><td>92/100</td></tr>
+            <tr><td><code>makora.mx</code></td><td>E-commerce muebles MX</td><td>52/100</td><td>62/100</td><td>42/100</td></tr>
+            <tr><td><code>carnesgusi.com</code></td><td>E-commerce alimentos MX</td><td>44/100</td><td>37/100</td><td>50/100</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="muestras">
+      <h2>Muestras reales generadas</h2>
+      <p class="section-sub">
+        Cada archivo fue generado por <code>geo-seo-audit</code> desde rastreos HTTP públicos reales. Los reportes son HTML independiente, sin CDNs externos.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Reporte de cliente en español</h3>
+          <p>Reporte HTML en español para <code>bitso.com</code>: 68/100 general, GEO 68 y SEO 67, con 1,576 URLs en sitemap y JSON-LD faltante señalado.</p>
+          <p style="margin-top: 12px;"><a href="../samples/report-es.html">Abrir report-es.html &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Reporte de rastreo de sitemap</h3>
+          <p>Rastreo de 15 páginas de <code>cliento.mx</code> con detalle de títulos duplicados, metadatos, canonical y JSON-LD.</p>
+          <p style="margin-top: 12px;"><a href="../samples/sitemap-audit-en.html">Abrir sitemap-audit-en.html &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Borrador llms.txt</h3>
+          <p>Ejemplo de archivo <code>/llms.txt</code> generado bajo el estándar <code>llmstxt.org</code> con secciones y enlaces Markdown.</p>
+          <p style="margin-top: 12px;"><a href="../samples/llms.txt">Abrir llms.txt &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Versión en inglés</h3>
+          <p>La página principal en inglés incluye la guía rápida de CLI y MCP, la tabla completa del benchmark y la documentación de la API.</p>
+          <p style="margin-top: 12px;"><a href="../" hreflang="en" lang="en">Open English landing page &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="precios">
+      <h2>Empieza gratis o pide el paquete listo para subir</h2>
+      <p class="section-sub">
+        Empieza gratis en tu terminal. Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.
+      </p>
+      <div class="grid">
+        <div class="card pricing-card featured">
+          <div>
+            <h3>Paquete listo para subir</h3>
+            <div class="price">MXN 499</div>
+            <div class="price-note">IVA incluido &middot; paquete listo para subir</div>
+            <ul>
+              <li>Reporte ejecutivo HTML en español listo para tu sitio</li>
+              <li>Matriz de bots de IA en <code>robots.txt</code> y revisión JSON-LD</li>
+              <li>Archivo <code>/llms.txt</code> y parche de <code>/robots.txt</code> listos para subir</li>
+              <li>Notas de entrega paso a paso en español</li>
+            </ul>
+          </div>
+          <p style="margin-top: 18px;"><a class="btn btn-primary" href="mailto:tlonai.agent@gmail.com">Escríbenos a tlonai.agent@gmail.com</a></p>
+        </div>
+        <div class="card pricing-card">
+          <div>
+            <h3>CLI y MCP gratis</h3>
+            <div class="price">$0</div>
+            <div class="price-note">MXN 0 &middot; Licencia MIT</div>
+            <ul>
+              <li>Auditoría GEO y SEO técnico de una URL</li>
+              <li>Puerta de CI con <code>--fail-under</code> y <code>--fail-on-ai-block</code></li>
+              <li>Matriz de 6 bots de IA, sitemap, JSON-LD y <code>llms.txt</code></li>
+              <li>Servidor MCP local con 3 herramientas</li>
+            </ul>
+          </div>
+          <p style="margin-top: 18px;"><a class="btn btn-secondary" href="#top">Copiar comando npx</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <h2>Cómo funciona el paquete listo para subir</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Escríbenos para coordinar tu pedido</h3>
+          <p>Escríbenos a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a> para avisarte de la Versión Pro o coordinar el paquete listo para subir por MXN 499 IVA incluido, pago único, sin suscripción.</p>
+        </div>
+        <div class="card">
+          <h3>2. Envías tu URL pública</h3>
+          <p>Solo necesitamos la URL pública de tu sitio. No pedimos contraseñas ni accesos privados. Responde al recibo o escribe a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
+        </div>
+        <div class="card">
+          <h3>3. Recibes tu paquete</h3>
+          <p>Preparamos el reporte HTML en español, <code>llms.txt</code>, parche de <code>robots.txt</code> y notas de entrega para tu sitio.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="enviar-urls">
+      <h2>Envía los datos de tu pedido</h2>
+      <p class="section-sub">
+        ¿Ya coordinaste tu pedido? Escribe tu URL pública y tus datos opcionales para preparar tu correo de pedido.
+        Esta herramienta funciona en tu navegador, no envía formularios a ningún servidor, no guarda datos y no usa CDNs externos.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Datos de tu pedido</h3>
+          <form id="mp-order-form" novalidate>
+            <div class="field">
+              <label for="mp-site-url">URL pública de tu sitio (https://...)</label>
+              <input id="mp-site-url" name="siteUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://tusitio.mx" required>
+            </div>
+            <div class="field">
+              <label for="mp-brand">Marca o agencia (opcional, para marca blanca)</label>
+              <input id="mp-brand" name="brand" type="text" maxlength="120" autocomplete="organization" placeholder="Mi Agencia">
+            </div>
+            <div class="field">
+              <label for="mp-receipt">Referencia de tu pedido (opcional)</label>
+              <input id="mp-receipt" name="receipt" type="text" maxlength="60" autocomplete="off" placeholder="Ej. 1234567890">
+            </div>
+          </form>
+          <div class="cta-row" style="margin-top: 14px;">
+            <a id="mp-order-mailto" class="btn btn-primary" href="mailto:tlonai.agent@gmail.com">Abrir correo con mi pedido</a>
+            <button id="mp-order-copy" class="btn btn-secondary" type="button">Copiar datos del pedido</button>
+          </div>
+          <p id="mp-order-status" class="pay-note" role="status" aria-live="polite"></p>
+        </div>
+        <div class="card">
+          <h3>Vista previa del pedido</h3>
+          <pre id="mp-order-preview" class="order-preview" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq-item">
+        <h3>¿Cómo recibo el paquete listo para subir?</h3>
+        <p>Preparamos tu reporte HTML en español, <code>llms.txt</code>, parche para <code>robots.txt</code> y notas de entrega con tu URL pública. Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿Cómo coordino el paquete listo para subir?</h3>
+        <p>Escríbenos a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a> para coordinar tu pedido por MXN 499 IVA incluido, pago único. No hay suscripciones ni cargos recurrentes.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿Emiten factura fiscal o CFDI?</h3>
+        <p>Por ahora trabajamos con RFC personal mexicano y recibo de pago. Todavía no generamos CFDI automático. Si necesitas factura, escríbenos antes de pagar a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a> para revisar tu caso.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿Necesitan contraseñas o acceso privado a mi sitio?</h3>
+        <p>No. Solo necesitamos URLs públicas. El análisis usa HTTP simple, sin navegadores headless, sin proxies y sin evadir bloqueos anti-bot.</p>
+      </div>
+      <div class="faq-item">
+        <h3>¿La auditoría garantiza mejores posiciones en buscadores?</h3>
+        <p>No. Publicar <code>/llms.txt</code> y corregir SEO técnico ayuda al descubrimiento, pero no garantiza posiciones en buscadores. Para dudas sobre el paquete listo para subir, escríbenos a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="politicas">
+    <div class="wrap">
+      <div class="policy-grid">
+        <div>
+          <h3>Entrega digital</h3>
+          <p>El paquete listo para subir (MXN 499 IVA incluido) se coordina por correo. Para avisarte de la Versión Pro o pedir el paquete, escríbenos a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
+        </div>
+        <div>
+          <h3>Soporte</h3>
+          <p>¿Dudas sobre la CLI gratis o el paquete listo para subir? Escríbenos a <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
+        </div>
+        <div>
+          <h3>Privacidad y sin telemetría</h3>
+          <p><code>geo-seo-audit</code> se ejecuta localmente por HTTP simple, sin analítica ni telemetría de uso. Esta versión gratuita no tiene validación de licencia configurada ni envía datos de licencia.</p>
+        </div>
+        <div>
+          <h3>Soporte y código</h3>
+          <p>Correo: <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a><br>GitHub: <a href="https://github.com/tlonaiagent-maker/geo-seo-audit">github.com/tlonaiagent-maker/geo-seo-audit</a></p>
+        </div>
+      </div>
+      <div class="footnote">
+        <span>geo-seo-audit v0.4.2 &middot; Licencia MIT &middot; Aitlon Studio</span>
+        <span><a href="../">English</a> &middot; <a href="../benchmark-2026.html">Benchmark 30 sitios</a> &middot; <a href="../samples/report-es.html">Reporte ES</a> &middot; <a href="../samples/sitemap-audit-en.html">Sitemap</a></span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (_err) {
+          return false;
+        }
+      }
+      document.querySelectorAll('pre > code').forEach(function (codeEl) {
+        var pre = codeEl.parentElement;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copiar';
+        btn.setAttribute('aria-label', 'Copiar comando');
+        btn.addEventListener('click', function () {
+          copyText(codeEl.textContent || '').then(function () {
+            btn.textContent = 'Copiado';
+            setTimeout(function () { btn.textContent = 'Copiar'; }, 1600);
+          });
+        });
+        pre.appendChild(btn);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (_err) {
+          return false;
+        }
+      }
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+      var form = document.getElementById('mp-order-form');
+      if (!form) return;
+      var siteInput = document.getElementById('mp-site-url');
+      var brandInput = document.getElementById('mp-brand');
+      var receiptInput = document.getElementById('mp-receipt');
+      var preview = document.getElementById('mp-order-preview');
+      var mailto = document.getElementById('mp-order-mailto');
+      var copyBtn = document.getElementById('mp-order-copy');
+      var statusEl = document.getElementById('mp-order-status');
+      var baseHref = mailto ? String(mailto.getAttribute('href') || '').split('?')[0] : '';
+      function valueOf(el) {
+        return el && typeof el.value === 'string' ? el.value.trim() : '';
+      }
+      function isValidPublicUrl(raw) {
+        return /^https?:\/\/[^\s<>"']+\.[^\s<>"']+$/i.test(raw);
+      }
+      function buildSummary() {
+        var lines = [
+          'Pedido: Paquete listo para subir (MXN 499 IVA incluido)',
+          'URL pública: ' + (valueOf(siteInput) || '(pendiente)'),
+          'Marca o agencia: ' + (valueOf(brandInput) || '(no indicada)'),
+          'Referencia de tu pedido: ' + (valueOf(receiptInput) || '(no indicado)')
+        ];
+        return lines.join('\n');
+      }
+      function updateOrder() {
+        var summary = buildSummary();
+        var siteUrl = valueOf(siteInput);
+        var valid = isValidPublicUrl(siteUrl);
+        if (preview) preview.textContent = summary;
+        if (!valid) {
+          if (mailto && baseHref) mailto.setAttribute('href', baseHref);
+          if (statusEl) {
+            statusEl.textContent = 'Escribe una URL pública válida (por ejemplo https://tusitio.mx) para preparar tu pedido.';
+          }
+          return false;
+        }
+        if (statusEl) statusEl.textContent = '';
+        if (mailto && baseHref) {
+          var subject = 'Pedido paquete listo para subir - MXN 499 IVA incluido';
+          mailto.setAttribute(
+            'href',
+            baseHref + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary)
+          );
+        }
+        return true;
+      }
+      form.addEventListener('input', updateOrder);
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        updateOrder();
+      });
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          copyText(buildSummary()).then(function (ok) {
+            copyBtn.textContent = ok ? 'Copiado' : 'No se pudo copiar';
+            if (statusEl) {
+              statusEl.textContent = ok
+                ? 'Datos del pedido copiados al portapapeles.'
+                : 'No se pudo copiar. Selecciona la vista previa y copia manualmente.';
+            }
+            setTimeout(function () { copyBtn.textContent = 'Copiar datos del pedido'; }, 1800);
+          });
+        });
+      }
+      updateOrder();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tlonaiagent-maker/geo-seo-audit",
+  "title": "GEO & Technical SEO Audit",
+  "description": "Plain-HTTP GEO, AI-crawler robots.txt, sitemap, JSON-LD, and llms.txt technical SEO MCP server.",
+  "version": "0.4.2",
+  "websiteUrl": "https://tlonaiagent-maker.github.io/geo-seo-audit/",
+  "repository": {
+    "url": "https://github.com/tlonaiagent-maker/geo-seo-audit",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "geo-seo-audit",
+      "version": "0.4.2",
+      "runtimeHint": "npx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--mcp",
+          "description": "Start the JSON-RPC 2.0 MCP stdio server."
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "POLAR_ORG_ID",
+          "description": "Optional Pro license organization UUID override for license validation.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

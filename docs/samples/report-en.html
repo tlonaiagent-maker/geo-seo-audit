@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Search (GEO) &amp; Technical SEO Audit Report - polar.sh</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 920px; margin: 32px auto; padding: 0 20px 48px; }
+    .header { background: #0f172a; color: #f8fafc; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px; }
+    .header .brand { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+    .header h1 { margin: 8px 0 6px; font-size: 24px; }
+    .header .meta { font-size: 14px; color: #cbd5e1; }
+    .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .score-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .score-card .label { font-size: 13px; color: var(--muted); }
+    .score-card .value { font-size: 32px; font-weight: 700; margin-top: 6px; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; margin-bottom: 20px; }
+    .section h2 { margin: 0 0 14px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-bad { background: #fee2e2; color: #991b1b; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; font-size: 14px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+    .kv-grid { display: grid; grid-template-columns: 180px 1fr; gap: 8px 16px; font-size: 14px; }
+    .kv-label { color: var(--muted); font-weight: 600; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">geo-seo-audit</div>
+      <h1>AI Search (GEO) &amp; Technical SEO Audit Report</h1>
+      <div class="meta">Audited Domain: <strong>https://polar.sh/</strong> &middot; Date: 2026-12-26T09:29:35.855Z</div>
+    </div>
+
+    <div class="scores">
+      <div class="score-card">
+        <div class="label">Overall Score</div>
+        <div class="value" style="color:#15803d">100/100</div>
+      </div>
+      <div class="score-card">
+        <div class="label">AI Search / GEO Score</div>
+        <div class="value" style="color:#15803d">100/100</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Technical SEO Score</div>
+        <div class="value" style="color:#15803d">100/100</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Audit Latency</div>
+        <div class="value" style="color:#0f172a">1302 ms</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>AI Discovery &amp; Structured Data</h2>
+      <div class="kv-grid">
+        <div class="kv-label">/llms.txt</div>
+        <div>Present (llmstxt.org compliant)</div>
+        <div class="kv-label">/llms-full.txt</div>
+        <div>Present</div>
+        <div class="kv-label">/robots.txt</div>
+        <div>Present (6/6)</div>
+        <div class="kv-label">/sitemap.xml</div>
+        <div>Present (46 URLs)</div>
+        <div class="kv-label">JSON-LD</div>
+        <div>1 (Organization, WebSite)</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>AI Crawler Access Matrix (robots.txt)</h2>
+      <table>
+        <thead>
+          <tr><th>AI Crawler</th><th>Access Status</th><th>Matched Rule</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>GPTBot</code></td><td><span class="badge badge-ok">Allowed</span></td><td>GPTBot</td></tr>
+<tr><td><code>OAI-SearchBot</code></td><td><span class="badge badge-ok">Allowed</span></td><td>OAI-SearchBot</td></tr>
+<tr><td><code>ClaudeBot</code></td><td><span class="badge badge-ok">Allowed</span></td><td>ClaudeBot</td></tr>
+<tr><td><code>PerplexityBot</code></td><td><span class="badge badge-ok">Allowed</span></td><td>PerplexityBot</td></tr>
+<tr><td><code>Google-Extended</code></td><td><span class="badge badge-ok">Allowed</span></td><td>Google-Extended</td></tr>
+<tr><td><code>CCBot</code></td><td><span class="badge badge-ok">Allowed</span></td><td>*</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Homepage Technical SEO Signals</h2>
+      <div class="kv-grid">
+        <div class="kv-label">Title</div>
+        <div>Polar - A billing platform for the intelligence era | Polar (59 chars)</div>
+        <div class="kv-label">Meta Description</div>
+        <div>Polar is the Merchant of Record for developers building AI-era software: payments, subscriptions, and usage-based billing, with global tax handled for you. (155 chars)</div>
+        <div class="kv-label">Canonical</div>
+        <div>https://polar.sh</div>
+        <div class="kv-label">HTML lang</div>
+        <div>en</div>
+        <div class="kv-label">H1 Count</div>
+        <div>1</div>
+        <div class="kv-label">Open Graph / Twitter</div>
+        <div>og:title=yes, og:image=yes, twitter:card=summary_large_image</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Prioritized Issues</h2>
+      <ul><li>No major issues detected.</li></ul>
+    </div>
+
+    <div class="section">
+      <h2>Action Plan</h2>
+      <ul><li>No major issues detected.</li></ul>
+    </div>
+
+    <div class="section">
+      <h2>Ready-to-Upload /llms.txt Draft</h2>
+      <pre># Polar - A billing platform for the intelligence era | Polar
+
+&gt; Polar is the Merchant of Record for developers building AI-era software: payments, subscriptions, and usage-based billing, with global tax handled for you.
+
+## Core Pages
+
+- [Homepage](https://polar.sh/): Main landing page for Polar - A billing platform for the intelligence era | Polar.
+- [01Billing as code](https://polar.sh/field-guide): Section page at /field-guide.
+- [SeatsAssignable seats, claim links and automatic proration.Read more](https://polar.sh/features/seats): Section page at /features/seats.
+
+## Technical Discovery
+
+- [XML Sitemap](https://polar.sh/sitemap.xml): Machine-readable URL index (46 sampled entries).
+- [Robots Policy](https://polar.sh/robots.txt): Crawler directives for search and AI bots.
+- [Canonical URL](https://polar.sh): Primary canonical address.
+</pre>
+    </div>
+
+    <div class="section">
+      <h2>Copy-Paste /robots.txt AI Patch</h2>
+      <pre># AI Search / GEO Crawler Policy (generated by geo-seo-audit)
+# Paste into /robots.txt to explicitly permit AI search citations.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://polar.sh/sitemap.xml
+</pre>
+    </div>
+
+    <footer>geo-seo-audit &middot; Generated over plain HTTP with zero proxies or headless browsers.</footer>
+  </div>
+</body>
+</html>

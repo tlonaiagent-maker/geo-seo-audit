@@ -1,0 +1,15 @@
+# Polar - A billing platform for the intelligence era | Polar
+
+> Polar is the Merchant of Record for developers building AI-era software: payments, subscriptions, and usage-based billing, with global tax handled for you.
+
+## Core Pages
+
+- [Homepage](https://polar.sh/): Main landing page for Polar - A billing platform for the intelligence era | Polar.
+- [01Billing as code](https://polar.sh/field-guide): Section page at /field-guide.
+- [SeatsAssignable seats, claim links and automatic proration.Read more](https://polar.sh/features/seats): Section page at /features/seats.
+
+## Technical Discovery
+
+- [XML Sitemap](https://polar.sh/sitemap.xml): Machine-readable URL index (46 sampled entries).
+- [Robots Policy](https://polar.sh/robots.txt): Crawler directives for search and AI bots.
+- [Canonical URL](https://polar.sh): Primary canonical address.
