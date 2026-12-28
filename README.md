@@ -8,6 +8,15 @@ Plain-HTTP AI-crawler `/robots.txt`, Technical SEO, XML sitemap, JSON-LD schema,
 - **Pro & Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
 - **Support:** [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com)
 
+## Glama MCP Server Listing
+
+[![tlonaiagent-maker/geo-seo-audit MCP server](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit/badges/score.svg)](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit)
+
+Browse `geo-seo-audit` on [Glama MCP Servers](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit) before installing so you can:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
 ## Verified Plain-HTTP Benchmarks (2026-12-26)
 
 - **v0.4.0 Whole-Site `--from-sitemap` Proof (`SITEMAP_PROOF.md`):** 15/15 pages audited cleanly (99/100 overall, 191 ms median) on a global SaaS benchmark target and `cliento.mx` 15/15 pages audited cleanly (74/100 overall, 394 ms median, catching missing JSON-LD subpages), plus free CI regression gates (`--fail-under`, `--fail-on-ai-block`, exit code `3`).
@@ -29,12 +38,12 @@ For any public website URL, `geo-seo-audit` fetches the homepage, `/robots.txt`,
 Run directly with `npx` on Node.js 22+ (no global install needed):
 
 ```bash
-npx -y geo-seo-audit https://example.com
-npx -y geo-seo-audit https://example.com --json
-npx -y geo-seo-audit https://bitso.com --lang es
+npx github:tlonaiagent-maker/geo-seo-audit https://example.com
+npx github:tlonaiagent-maker/geo-seo-audit https://example.com --json
+npx github:tlonaiagent-maker/geo-seo-audit https://bitso.com --lang es
 
 # Print copy-paste MCP config JSON (claude, cursor, vscode, windsurf)
-npx -y geo-seo-audit --mcp-config claude
+npx github:tlonaiagent-maker/geo-seo-audit --mcp-config claude
 ```
 
 ### CI / CD Regression Gate (Free)
@@ -42,7 +51,7 @@ npx -y geo-seo-audit --mcp-config claude
 Block deploys that accidentally disallow `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, or `CCBot` in `/robots.txt`, or drop below your target score. CI gate failures exit cleanly with code **`3`**:
 
 ```bash
-npx -y geo-seo-audit https://example.com --fail-under 80 --fail-on-ai-block
+npx github:tlonaiagent-maker/geo-seo-audit https://example.com --fail-under 80 --fail-on-ai-block
 ```
 
 A copy-paste GitHub Actions workflow template for the free single-URL check is included at `examples/geo-seo-ci.yml`.
@@ -53,7 +62,7 @@ Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 
 
 ## MCP Stdio Server (Claude Desktop, Cursor, Windsurf)
 
-Start the JSON-RPC 2.0 MCP stdio server with `npx -y geo-seo-audit --mcp`. It exposes three tools:
+Start the JSON-RPC 2.0 MCP stdio server with `npx github:tlonaiagent-maker/geo-seo-audit --mcp`. It exposes three tools:
 
 - `audit_site_geo_seo`: Free single-URL GEO and Technical SEO audit.
 - `generate_llms_txt`: Generates an `llmstxt.org`-compliant `/llms.txt` draft and `/robots.txt` AI-crawler patch. Full Pro output is coming soon.
@@ -66,7 +75,7 @@ Add this snippet to your MCP client config (`Claude Desktop`, `Cursor`, or `Wind
   "mcpServers": {
     "geo-seo-audit": {
       "command": "npx",
-      "args": ["-y", "geo-seo-audit", "--mcp"]
+      "args": ["github:tlonaiagent-maker/geo-seo-audit", "--mcp"]
     }
   }
 }
@@ -81,7 +90,7 @@ Add this snippet to your MCP client config (`Claude Desktop`, `Cursor`, or `Wind
 
 `geo-seo-audit` audita cualquier sitio web público por HTTP plano (sin navegadores pesados ni proxies) para revisar bloqueo de bots de IA en `/robots.txt`, SEO técnico HTML, `/sitemap.xml`, datos estructurados JSON-LD y cumplimiento `llmstxt.org`.
 
-- **Auditoría gratuita:** Ejecuta `npx -y geo-seo-audit https://tusitio.mx --lang es` desde tu terminal.
+- **Auditoría gratuita:** Ejecuta `npx github:tlonaiagent-maker/geo-seo-audit https://tusitio.mx --lang es` desde tu terminal.
 - **Versión Pro próximamente y paquete listo para subir:** Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
 
 ## Local Development & Testing
