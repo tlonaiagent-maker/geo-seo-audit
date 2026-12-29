@@ -66,4 +66,3 @@ Key flags:
 
 1. **Free CLI & MCP (`USD 0`, MIT License):** Single-URL audit, free CI gates (`--fail-under`, `--fail-on-ai-block`), 6-bot AI matrix, JSON/Markdown/MCP output.
 2. **Pro & Done-for-You Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to tlonai.agent@gmail.com (mailto:tlonai.agent@gmail.com).
-3. **Optional USDC on Base (self-serve):** 25 USDC for a done-for-you AI-Search Fix Pack for 1 domain, or any pay-what-you-want support amount. Address 0x211b94e1569c80B6ECDa09F564de9C7250725361, network Base (eip155:8453), token USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Email your domain and Base transaction hash to tlonai.agent@gmail.com. Optional, payments are final, no income claims.
