@@ -9,7 +9,7 @@ RUN npm --quiet set progress=false \
     && npm install apify@^3.8.0 --no-save \
     && echo "Installed NPM packages:" \
     && (npm list --all || true) \
-    && rm -r ~/.npm
+    && rm -rf ~/.npm
 
 # Copy Actor source.
 COPY src ./src
