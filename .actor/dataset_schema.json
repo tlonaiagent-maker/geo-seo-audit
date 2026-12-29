@@ -2,128 +2,177 @@
   "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
   "actorSpecification": 1,
   "fields": {
-    "domain": {
-      "type": "string",
-      "description": "Normalized website hostname."
-    },
-    "finalUrl": {
-      "type": "string",
-      "description": "Final homepage URL after redirects."
-    },
-    "httpStatus": {
-      "type": "number",
-      "description": "HTTP status code returned by the homepage."
-    },
-    "overallScore": {
-      "type": "number",
-      "description": "Combined 0 to 100 GEO and Technical SEO score."
-    },
-    "geoScore": {
-      "type": "number",
-      "description": "0 to 100 AI Search / GEO readiness score."
-    },
-    "seoScore": {
-      "type": "number",
-      "description": "0 to 100 technical SEO score."
-    },
-    "hasLlmsTxt": {
-      "type": "boolean",
-      "description": "Whether /llms.txt is reachable and non-HTML."
-    },
-    "llmsTxtCompliant": {
-      "type": "boolean",
-      "description": "Whether /llms.txt conforms to llmstxt.org Markdown structure."
-    },
-    "llmsTxt": {
-      "type": "object",
-      "description": "Structured /llms.txt audit fields (v0.4.2): present, specCompliant, hasH1, hasBlockquote, hasH2Sections, markdownLinkCount, title.",
-      "properties": {
-        "present": { "type": "boolean" },
-        "specCompliant": { "type": "boolean" },
-        "hasH1": { "type": "boolean" },
-        "hasBlockquote": { "type": "boolean" },
-        "hasH2Sections": { "type": "boolean" },
-        "markdownLinkCount": { "type": "number" },
-        "title": { "type": ["string", "null"] }
+    "type": "object",
+    "properties": {
+      "domain": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Normalized website hostname."
+      },
+      "finalUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Final homepage URL after redirects."
+      },
+      "httpStatus": {
+        "type": "number",
+        "description": "HTTP status code returned by the homepage."
+      },
+      "overallScore": {
+        "type": "number",
+        "description": "Combined 0 to 100 GEO and Technical SEO score."
+      },
+      "geoScore": {
+        "type": "number",
+        "description": "0 to 100 AI Search / GEO readiness score."
+      },
+      "seoScore": {
+        "type": "number",
+        "description": "0 to 100 technical SEO score."
+      },
+      "hasLlmsTxt": {
+        "type": "boolean",
+        "description": "Whether /llms.txt is reachable and non-HTML."
+      },
+      "llmsTxtCompliant": {
+        "type": "boolean",
+        "description": "Whether /llms.txt conforms to llmstxt.org Markdown structure."
+      },
+      "llmsTxt": {
+        "type": "object",
+        "description": "Structured /llms.txt audit fields (v0.4.2): present, specCompliant, hasH1, hasBlockquote, hasH2Sections, markdownLinkCount, title.",
+        "properties": {
+          "present": {
+            "type": "boolean"
+          },
+          "specCompliant": {
+            "type": "boolean"
+          },
+          "hasH1": {
+            "type": "boolean"
+          },
+          "hasBlockquote": {
+            "type": "boolean"
+          },
+          "hasH2Sections": {
+            "type": "boolean"
+          },
+          "markdownLinkCount": {
+            "type": "number"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "hasLlmsFullTxt": {
+        "type": "boolean",
+        "description": "Whether /llms-full.txt is reachable and non-HTML."
+      },
+      "hasRobotsTxt": {
+        "type": "boolean",
+        "description": "Whether /robots.txt is reachable."
+      },
+      "aiBotsAllowedCount": {
+        "type": "number",
+        "description": "Count of the 6 tracked AI crawlers allowed by robots.txt."
+      },
+      "hasSitemapXml": {
+        "type": "boolean",
+        "description": "Whether a valid XML sitemap was reachable."
+      },
+      "sitemap": {
+        "type": "object",
+        "description": "Structured sitemap audit fields (v0.4.2): reachable, validXml, isSitemapIndex, urlCountSampled.",
+        "properties": {
+          "reachable": {
+            "type": "boolean"
+          },
+          "validXml": {
+            "type": "boolean"
+          },
+          "isSitemapIndex": {
+            "type": "boolean"
+          },
+          "urlCountSampled": {
+            "type": "number"
+          }
+        }
+      },
+      "sitemapUrlCountSampled": {
+        "type": "number",
+        "description": "Sampled URL count in the reachable XML sitemap."
+      },
+      "jsonLdTypes": {
+        "type": "array",
+        "description": "Unique valid JSON-LD @type values detected on the homepage.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "title": {
+        "type": "string",
+        "description": "Homepage <title> text."
+      },
+      "metaDescription": {
+        "type": "string",
+        "description": "Homepage meta description text."
+      },
+      "canonical": {
+        "type": "string",
+        "description": "Homepage canonical URL."
+      },
+      "lang": {
+        "type": "string",
+        "description": "Homepage HTML lang attribute."
+      },
+      "h1Count": {
+        "type": "number",
+        "description": "Number of H1 headings on the homepage."
+      },
+      "latencyMs": {
+        "type": "number",
+        "description": "Total audit time in milliseconds."
+      },
+      "issues": {
+        "type": "array",
+        "description": "Prioritized GEO and SEO issues found (severity, category, code, localized message).",
+        "items": {
+          "type": "object"
+        }
+      },
+      "recommendations": {
+        "type": "array",
+        "description": "Actionable remediation steps.",
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "generatedLlmsTxt": {
+        "type": "string",
+        "description": "Generated llmstxt.org draft when includeGeneratedLlmsTxt is true."
+      },
+      "generatedRobotsPatch": {
+        "type": "string",
+        "description": "Generated robots.txt AI-crawler snippet when includeGeneratedLlmsTxt is true."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Fatal error message, or null on success."
       }
-    },
-    "hasLlmsFullTxt": {
-      "type": "boolean",
-      "description": "Whether /llms-full.txt is reachable and non-HTML."
-    },
-    "hasRobotsTxt": {
-      "type": "boolean",
-      "description": "Whether /robots.txt is reachable."
-    },
-    "aiBotsAllowedCount": {
-      "type": "number",
-      "description": "Count of the 6 tracked AI crawlers allowed by robots.txt."
-    },
-    "hasSitemapXml": {
-      "type": "boolean",
-      "description": "Whether a valid XML sitemap was reachable."
-    },
-    "sitemap": {
-      "type": "object",
-      "description": "Structured sitemap audit fields (v0.4.2): reachable, validXml, isSitemapIndex, urlCountSampled.",
-      "properties": {
-        "reachable": { "type": "boolean" },
-        "validXml": { "type": "boolean" },
-        "isSitemapIndex": { "type": "boolean" },
-        "urlCountSampled": { "type": "number" }
-      }
-    },
-    "sitemapUrlCountSampled": {
-      "type": "number",
-      "description": "Sampled URL count in the reachable XML sitemap."
-    },
-    "jsonLdTypes": {
-      "type": "array",
-      "description": "Unique valid JSON-LD @type values detected on the homepage."
-    },
-    "title": {
-      "type": "string",
-      "description": "Homepage <title> text."
-    },
-    "metaDescription": {
-      "type": "string",
-      "description": "Homepage meta description text."
-    },
-    "canonical": {
-      "type": "string",
-      "description": "Homepage canonical URL."
-    },
-    "lang": {
-      "type": "string",
-      "description": "Homepage HTML lang attribute."
-    },
-    "h1Count": {
-      "type": "number",
-      "description": "Number of H1 headings on the homepage."
-    },
-    "latencyMs": {
-      "type": "number",
-      "description": "Total audit time in milliseconds."
-    },
-    "issues": {
-      "type": "array",
-      "description": "Prioritized GEO and SEO issues found (severity, category, code, localized message)."
-    },
-    "recommendations": {
-      "type": "array",
-      "description": "Actionable remediation steps."
-    },
-    "generatedLlmsTxt": {
-      "type": "string",
-      "description": "Generated llmstxt.org draft when includeGeneratedLlmsTxt is true."
-    },
-    "generatedRobotsPatch": {
-      "type": "string",
-      "description": "Generated robots.txt AI-crawler snippet when includeGeneratedLlmsTxt is true."
-    },
-    "error": {
-      "type": "string",
-      "description": "Fatal error message, or null on success."
     }
   },
   "views": {
@@ -146,16 +195,46 @@
       "display": {
         "component": "table",
         "properties": {
-          "domain": { "label": "Domain", "format": "text" },
-          "httpStatus": { "label": "HTTP", "format": "number" },
-          "overallScore": { "label": "Overall", "format": "number" },
-          "geoScore": { "label": "GEO", "format": "number" },
-          "seoScore": { "label": "SEO", "format": "number" },
-          "hasLlmsTxt": { "label": "llms.txt", "format": "boolean" },
-          "aiBotsAllowedCount": { "label": "AI Bots (6)", "format": "number" },
-          "hasSitemapXml": { "label": "Sitemap", "format": "boolean" },
-          "latencyMs": { "label": "Latency ms", "format": "number" },
-          "error": { "label": "Error", "format": "text" }
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "httpStatus": {
+            "label": "HTTP",
+            "format": "number"
+          },
+          "overallScore": {
+            "label": "Overall",
+            "format": "number"
+          },
+          "geoScore": {
+            "label": "GEO",
+            "format": "number"
+          },
+          "seoScore": {
+            "label": "SEO",
+            "format": "number"
+          },
+          "hasLlmsTxt": {
+            "label": "llms.txt",
+            "format": "boolean"
+          },
+          "aiBotsAllowedCount": {
+            "label": "AI Bots (6)",
+            "format": "number"
+          },
+          "hasSitemapXml": {
+            "label": "Sitemap",
+            "format": "boolean"
+          },
+          "latencyMs": {
+            "label": "Latency ms",
+            "format": "number"
+          },
+          "error": {
+            "label": "Error",
+            "format": "text"
+          }
         }
       }
     }
