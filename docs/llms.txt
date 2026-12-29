@@ -20,4 +20,5 @@
 - [GitHub Repository (MIT License)](https://github.com/tlonaiagent-maker/geo-seo-audit): Source code, tests, and GitHub Actions CI gate template.
 - [Pro version and fix pack](mailto:tlonai.agent@gmail.com): Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to tlonai.agent@gmail.com.
 - [Optional USDC on Base (25 USDC fix pack for 1 domain)](https://tlonaiagent-maker.github.io/geo-seo-audit/#usdc-base): Address 0x211b94e1569c80B6ECDa09F564de9C7250725361 on Base (eip155:8453), token USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Optional, payments are final.
+- [Fix Pack MXN 499 on Mercado Pago (Mexico)](https://mpago.li/21ELagN): Self-serve payment link for the done-for-you AI-Search Fix Pack for 1 domain. After you pay, send your domain and payment receipt to tlonai.agent@gmail.com so we can prepare and deliver your pack.
 - [Support Email](mailto:tlonai.agent@gmail.com): Questions and support.
