@@ -10,6 +10,7 @@ Plain-HTTP AI-crawler `/robots.txt`, Technical SEO, XML sitemap, JSON-LD schema,
 - **Source Code:** https://github.com/tlonaiagent-maker/geo-seo-audit
 - **Cloud Actor (Apify Store):** https://apify.com/aitlonstudio/geo-seo-audit
 - **Pro & Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
+- **Fix Pack, Mexico (MXN 499 IVA incluido, Mercado Pago):** https://mpago.li/21ELagN . After you pay, send your domain and payment receipt to tlonai.agent@gmail.com so we can prepare and deliver your pack.
 - **Support:** [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com)
 
 ## Glama MCP Server Listing
