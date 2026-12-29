@@ -8,6 +8,7 @@
 
 - Landing page: https://tlonaiagent-maker.github.io/geo-seo-audit/
 - 30-site Global + Mexico study: https://tlonaiagent-maker.github.io/geo-seo-audit/benchmark-2026.html
+- Base DeFi AI-Search Benchmark (240 sites): https://tlonaiagent-maker.github.io/geo-seo-audit/base-defi-benchmark.html
 - GitHub repository: https://github.com/tlonaiagent-maker/geo-seo-audit
 - Apify Store Cloud Actor: https://apify.com/aitlonstudio/geo-seo-audit
 - License: MIT
