@@ -222,10 +222,11 @@ export async function handleMcpRequest(message, deps = {}) {
         const robotsPatch = generateRobotsAiPatch(audit);
         const links = getConfiguredLaunchLinks(launchConfig);
         const supportEmail = links.supportEmail;
+        const usdcUrl = links.websiteUrl ? `${links.websiteUrl}#usdc-base` : 'the #usdc-base section of our website';
         const upgradeParts = [
           supportEmail
-            ? `Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to ${supportEmail} (mailto:${supportEmail}).`
-            : 'Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), contact support by email.',
+            ? `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${supportEmail} (mailto:${supportEmail}).`
+            : `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.`,
         ];
         if (links.websiteUrl) upgradeParts.push(`Docs & samples: ${links.websiteUrl}`);
 
@@ -303,12 +304,13 @@ export async function handleMcpRequest(message, deps = {}) {
         const isPro = licenseInfo.valid === true;
         const links = getConfiguredLaunchLinks(launchConfig);
         const supportEmail = links.supportEmail;
+        const usdcUrl = links.websiteUrl ? `${links.websiteUrl}#usdc-base` : 'the #usdc-base section of our website';
 
         if (requestedMaxPages > 3 && !isPro) {
           const upgradeParts = [
             supportEmail
-              ? `Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to ${supportEmail} (mailto:${supportEmail}).`
-              : 'Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), contact support by email.',
+              ? `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${supportEmail} (mailto:${supportEmail}).`
+              : `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.`,
           ];
           if (links.websiteUrl) upgradeParts.push(`Docs & samples: ${links.websiteUrl}`);
 
@@ -355,7 +357,7 @@ export async function handleMcpRequest(message, deps = {}) {
 
         if (!isPro && !sitemapAudit.error && pagesDiscovered > 3) {
           const upgradeParts = [
-            `Sitemap discovery found ${pagesDiscovered} URLs (Free tier audited ${sitemapAudit?.summary?.pagesAudited ?? requestedMaxPages}). ${supportEmail ? `Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to ${supportEmail} (mailto:${supportEmail}).` : 'Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), contact support by email.'}`,
+            `Sitemap discovery found ${pagesDiscovered} URLs (Free tier audited ${sitemapAudit?.summary?.pagesAudited ?? requestedMaxPages}). ${supportEmail ? `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${supportEmail} (mailto:${supportEmail}).` : `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.`}`,
           ];
           if (links.websiteUrl) upgradeParts.push(`Docs & samples: ${links.websiteUrl}`);
           payload.upgradeNote = upgradeParts.join(' ');
