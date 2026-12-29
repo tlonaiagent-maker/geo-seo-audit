@@ -1,5 +1,7 @@
 # geo-seo-audit (v0.4.2)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91)
+
 Plain-HTTP AI-crawler `/robots.txt`, Technical SEO, XML sitemap, JSON-LD schema, and `llmstxt.org` compliance auditor and generator. Runs on Node.js 22+ with zero headless browsers, zero proxies, and one runtime dependency (`cheerio`).
 
 - **Website & Live Sample Reports:** https://tlonaiagent-maker.github.io/geo-seo-audit/
