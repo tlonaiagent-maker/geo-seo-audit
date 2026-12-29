@@ -340,11 +340,12 @@ export function formatTerminalSummary(audit, lang = 'en', isPro = false, launchC
     const links = getConfiguredLaunchLinks(launchConfig);
     const supportEmail = links.supportEmail || '';
     const contact = supportEmail ? `${supportEmail} (mailto:${supportEmail})` : 'our support email';
+    const usdcUrl = links.websiteUrl ? `${links.websiteUrl}#usdc-base` : 'the #usdc-base section of our website';
     lines.push('');
     lines.push(
       lang === 'es'
-        ? `Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a ${contact}.`
-        : `Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to ${contact}.`
+        ? `Versión Pro próximamente. Paquete AI-Search Fix Pack listo para subir (escribimos tu llms.txt, datos estructurados y etiquetas Open Graph): 25 USDC en Base, pago directo en ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Opción México o por correo (MXN 499 IVA incluido): escríbenos a ${contact}.`
+        : `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${contact}.`
     );
     if (links.websiteUrl) {
       lines.push(
