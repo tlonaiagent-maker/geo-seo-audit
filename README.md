@@ -94,6 +94,16 @@ Add this snippet to your MCP client config (`Claude Desktop`, `Cursor`, or `Wind
 - **Auditoría gratuita:** Ejecuta `npx github:tlonaiagent-maker/geo-seo-audit https://tusitio.mx --lang es` desde tu terminal.
 - **Versión Pro próximamente y paquete listo para subir:** Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
 
+## Direct Self-Serve Option: USDC on Base (Optional)
+
+Aitlon Studio is an AI-assisted studio. This option is completely optional, and the free CLI and MCP server stay free. Pay **25 USDC on Base** for a done-for-you AI-Search Fix Pack for 1 domain, then email your domain and your Base transaction hash to tlonai.agent@gmail.com. You can also send any optional pay-what-you-want support amount. All payments are final. We make no income claims.
+
+- **Address:** `0x211b94e1569c80B6ECDa09F564de9C7250725361`
+- **Network:** Base (eip155:8453)
+- **Token:** USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
+- Send only USDC on the Base network. Other tokens or networks can be lost for good.
+- Scan or copy from the landing page: https://tlonaiagent-maker.github.io/geo-seo-audit/#usdc-base
+
 ## Local Development & Testing
 
 ```bash
