@@ -6,6 +6,7 @@ Plain-HTTP AI-crawler `/robots.txt`, Technical SEO, XML sitemap, JSON-LD schema,
 
 - **Website & Live Sample Reports:** https://tlonaiagent-maker.github.io/geo-seo-audit/
 - **2026 Global + Mexico Benchmark Study (N=30):** https://tlonaiagent-maker.github.io/geo-seo-audit/benchmark-2026.html
+- **Base DeFi AI-Search Benchmark (240 protocol sites):** https://tlonaiagent-maker.github.io/geo-seo-audit/base-defi-benchmark.html
 - **Source Code:** https://github.com/tlonaiagent-maker/geo-seo-audit
 - **Cloud Actor (Apify Store):** https://apify.com/aitlonstudio/geo-seo-audit
 - **Pro & Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
