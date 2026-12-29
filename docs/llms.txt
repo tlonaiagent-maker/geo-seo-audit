@@ -7,6 +7,7 @@
 - [Landing Page & Quick Start](https://tlonaiagent-maker.github.io/geo-seo-audit/): CLI commands, MCP setup, benchmark summary, and contact info.
 - [Página en Español (México)](https://tlonaiagent-maker.github.io/geo-seo-audit/es/): Auditoría GEO y SEO técnico en México, prueba viva MX/LatAm y preguntas frecuentes.
 - [2026 Global + Mexico GEO & SEO Benchmark (N=30)](https://tlonaiagent-maker.github.io/geo-seo-audit/benchmark-2026.html): Verified 30-site plain-HTTP study (28/30 fetched, 952 ms median).
+- [Base DeFi AI-Search Benchmark](https://tlonaiagent-maker.github.io/geo-seo-audit/base-defi-benchmark.html): 240 Base DeFi protocol sites checked, 24 of 28 audited sites lacked a compliant llms.txt, 12 verified fix packs.
 - [Expanded Markdown Reference (llms-full.txt)](https://tlonaiagent-maker.github.io/geo-seo-audit/llms-full.txt): Full CLI flags, MCP tools, verified metrics, and contact details.
 - [Whole-Site Sitemap Audit Sample (EN HTML)](https://tlonaiagent-maker.github.io/geo-seo-audit/samples/sitemap-audit-en.html): Live 15-page `--from-sitemap` crawl of `cliento.mx`.
 - [Single-Site White-Label Sample (EN HTML)](https://tlonaiagent-maker.github.io/geo-seo-audit/samples/report-en.html): Live benchmark report (100/100 GEO + 100/100 SEO).
