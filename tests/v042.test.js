@@ -384,8 +384,15 @@ test('v0.4.2-9: geo-seo-audit Dockerfile, actor manifest, and schemas stay valid
   assert.equal(actor.dockerfile, '../Dockerfile');
   assert.ok(input.required.includes('urls'));
   for (const field of ['overallScore', 'geoScore', 'seoScore', 'aiBotsAllowedCount', 'llmsTxt', 'sitemap', 'issues']) {
-    assert.ok(dataset.fields[field], `dataset_schema missing ${field}`);
+    assert.ok(dataset.fields.properties[field], `dataset_schema missing ${field}`);
   }
+  assert.equal(dataset.fields.type, 'object');
+  assert.equal(typeof dataset.fields.properties, 'object');
+  assert.notEqual(typeof dataset.fields.title, 'object');
+  for (const col of dataset.views.overview.transformation.fields) {
+    assert.ok(dataset.fields.properties[col], `overview view column ${col} missing from fields.properties`);
+  }
+  assert.match(dockerfile, /rm -rf ~\/\.npm/);
   assert.deepEqual(Object.keys(pkg.dependencies), ['cheerio']);
   assert.equal(Object.prototype.hasOwnProperty.call(pkg.dependencies, 'apify'), false);
   assert.match(dockerfile, /FROM apify\/actor-node:22/);
