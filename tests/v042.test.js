@@ -380,6 +380,16 @@ test('v0.4.2-9: geo-seo-audit Dockerfile, actor manifest, and schemas stay valid
   assert.equal(actor.name, 'geo-seo-audit');
   assert.equal(actor.version, '0.4.2');
   assert.equal(actor.inputSchema, './input_schema.json');
+  const out = JSON.parse(await fs.readFile(path.join(ROOT, '.actor/output_schema.json'), 'utf8'));
+  assert.equal(actor.outputSchema, './output_schema.json');
+  assert.equal(out.actorOutputSchemaVersion, 1);
+  assert.ok(out.title && out.properties.results);
+  for (const prop of Object.values(out.properties)) {
+    assert.equal(prop.type, 'string');
+    assert.ok(prop.title);
+    assert.ok(prop.template.includes('{{links.apiDefaultDatasetUrl}}'));
+    assert.deepEqual(Object.keys(prop).filter((k) => !['title', 'type', 'description', 'template'].includes(k)), []);
+  }
   assert.equal(actor.storages.dataset, './dataset_schema.json');
   assert.equal(actor.dockerfile, '../Dockerfile');
   assert.ok(input.required.includes('urls'));
