@@ -26,7 +26,7 @@ import {
 import { validatePolarLicenseKey } from '../src/license.js';
 import { startMcpStdioServer } from '../src/mcp-server.js';
 
-export const CLI_VERSION = '0.4.2';
+export const CLI_VERSION = '0.4.3';
 export const PACKAGE_NAME = 'github:tlonaiagent-maker/geo-seo-audit';
 export const MCP_LICENSE_PLACEHOLDER = '<YOUR_PRO_KEY>';
 export const SUPPORTED_MCP_CLIENTS = ['claude', 'cursor', 'vscode', 'windsurf'];
