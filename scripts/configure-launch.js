@@ -233,7 +233,7 @@ function replaceBetweenMarkers(text, startMarker, endMarker, replacement) {
 
 function buildFreeReadme() {
   return [
-    '# geo-seo-audit (v0.4.2)',
+    '# geo-seo-audit (v0.4.3)',
     '',
     'Plain-HTTP AI-crawler `/robots.txt`, Technical SEO, XML sitemap, JSON-LD schema, and `llmstxt.org` compliance auditor and generator. Runs on Node.js 22+ with zero headless browsers, zero proxies, and one runtime dependency (`cheerio`).',
     '',
@@ -348,7 +348,7 @@ function buildFreeReadme() {
 
 function buildFreeLlmsTxt() {
   return [
-    '# geo-seo-audit v0.4.2',
+    '# geo-seo-audit v0.4.3',
     '',
     '> Plain-HTTP AI-crawler robots.txt, whole-site XML sitemap, JSON-LD schema, CI regression gate, and llmstxt.org technical SEO auditor + MCP stdio server for Node.js 22+ (1 runtime dependency: cheerio).',
     '',
@@ -377,7 +377,7 @@ function buildFreeLlmsTxt() {
 
 function buildFreeLlmsFullTxt() {
   return [
-    '# geo-seo-audit v0.4.2 (Full Reference)',
+    '# geo-seo-audit v0.4.3 (Full Reference)',
     '',
     '> Plain-HTTP AI-crawler robots.txt, whole-site XML sitemap, JSON-LD schema, CI regression gate, and llmstxt.org technical SEO auditor and MCP stdio server built for Node.js 22+ with only one runtime dependency (`cheerio`).',
     '',
@@ -1011,7 +1011,12 @@ function transformMcpServer(text) {
   out = replaceExact(out, 'Optional example.invalid product benefit UUIDv4 override for license validation.', 'Optional Pro license product benefit UUIDv4 override for license validation.');
   out = replaceExact(out, 'Discover and audit same-origin pages from /sitemap.xml (or sitemapindex) for duplicate titles/meta descriptions, missing H1/canonical/JSON-LD, non-200 links, and slow pages. Free for up to 3 pages; pass a example.invalid Pro License Key (proKey) to audit up to 250 pages.', 'Discover and audit same-origin pages from /sitemap.xml (or sitemapindex) for duplicate titles/meta descriptions, missing H1/canonical/JSON-LD, non-200 links, and slow pages. Free for up to 3 pages; Pro up to 250 pages is coming soon.');
   out = replaceExact(out, 'Public website URL or domain whose sitemap should be audited (for example https://example.invalid).', 'Public website URL or domain whose sitemap should be audited (for example https://example.com).');
-  out = replaceExact(out, 'Optional example.invalid Pro License Key (GEO-*) to unlock up to 250 sitemap pages.', 'Optional Pro license key (GEO-*) for the coming Pro tier.');
+  out = replaceExact(out, 'Optional example.invalid Pro License Key (GEO-*) to unlock up to 250 sitemap pages.', 'Optional Pro license key (GEO-*). The free CLI and MCP server need no key.');
+  out = replaceExact(
+    out,
+    "  'Upgrade to the USD 0 one-time example.invalid Pro License to unlock sitemap and batch audits (up to 250 URLs), full llms.txt export, and white-label EN/ES HTML reports.';\nconst AUDIT_USDC_NOTE = '';",
+    "  'Optional done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags).';\nconst AUDIT_USDC_NOTE = 'Pay 25 USDC on Base (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361) at';"
+  );
   out = replaceExact(out, 'Optional example.invalid organization UUID (defaults to POLAR_ORG_ID env or stamped config).', 'Optional Pro license organization UUID (defaults to POLAR_ORG_ID env or stamped config).');
   out = replaceExact(out, 'Optional example.invalid product benefit UUIDv4 override for license validation.', 'Optional Pro license product benefit UUIDv4 override for license validation.');
 
@@ -1368,8 +1373,8 @@ function applyGumroadPro(relPath, text, url) {
 
   if (relPath === 'README.md') {
     out = out.replace(
-      '# geo-seo-audit (v0.4.2)\n',
-      '# geo-seo-audit (v0.4.2)\n\n[![tlonaiagent-maker/geo-seo-audit MCP server](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit/badges/score.svg)](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit)\n[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91)\n'
+      '# geo-seo-audit (v0.4.3)\n',
+      '# geo-seo-audit (v0.4.3)\n\n[![tlonaiagent-maker/geo-seo-audit MCP server](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit/badges/score.svg)](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit)\n[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91)\n'
     );
     out = replaceExact(out, '- **Pro & Fix Pack:**', '- **Pro Offline + Fix-Pack Generator (USD 0) & Fix Pack:**');
     out = replaceExact(
@@ -1440,6 +1445,16 @@ function applyGumroadPro(relPath, text, url) {
   }
 
   if (relPath === 'src/mcp-server.js') {
+    out = replaceExact(
+      out,
+      "  'Optional done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags).';",
+      `  'Pro Offline + Fix-Pack Generator (up to 250 sitemap URLs, white-label HTML/CSV reports, ready-to-upload llms.txt + JSON-LD fix-pack, no license key needed): USD 0 one-time instant download at ${url}';`
+    );
+    out = replaceExact(
+      out,
+      'Pay 25 USDC on Base (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361) at',
+      'Or pay 25 USDC on Base (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361) at'
+    );
     out = replaceExact(
       out,
       'Full Pro output is coming soon.',
@@ -1545,6 +1560,9 @@ export async function configureLaunch(opts) {
         throw err;
       }
       let updated = applyFreeLaunchTransforms(relPath, original);
+      if (opts.mpFixpackUrl && relPath === 'src/mcp-server.js') {
+        updated = replaceExact(updated, "const AUDIT_MP_NOTE = '';", `const AUDIT_MP_NOTE = 'Mexico (Fix Pack MXN 499 IVA incluido): ${opts.mpFixpackUrl}';`);
+      }
       if (opts.gumroadProUrl && (relPath === 'bin/geo-seo-audit.js' || relPath === 'src/mcp-server.js' || relPath === 'examples/geo-seo-ci.yml')) {
         updated = applyGumroadPro(relPath, updated, opts.gumroadProUrl);
       }
