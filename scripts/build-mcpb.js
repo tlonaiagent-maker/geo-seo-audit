@@ -40,7 +40,7 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
 
 export function parseArgs(argv) {
   const a = {
-    outDir: '', githubUser: 'tlonaiagent-maker', releaseTag: 'v0.4.2',
+    outDir: '', githubUser: 'tlonaiagent-maker', releaseTag: 'v0.4.3',
     gumroadProUrl: 'https://tlonai.gumroad.com/l/geo-seo-audit-pro',
     mpFixpackUrl: 'https://mpago.li/21ELagN',
     usdcWallet: '0x211b94e1569c80B6ECDa09F564de9C7250725361',
