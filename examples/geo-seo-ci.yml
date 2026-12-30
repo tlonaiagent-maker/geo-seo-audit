@@ -34,7 +34,7 @@ jobs:
           path: ./geo-seo-report.md
 
   # Optional Pro job: audit up to 250 pages from /sitemap.xml on a weekly schedule
-  # Pro license key support is coming soon.
+  # Works with the USD 19 offline Pro bundle: https://tlonai.gumroad.com/l/geo-seo-audit-pro
   #
   # sitemap-whole-site-audit:
   #   name: Pro Whole-Site Sitemap Audit
@@ -47,8 +47,6 @@ jobs:
   #         node-version: '22'
   #
   #     - name: Audit sitemap pages for duplicate titles, missing tags, and AI bot blocks
-  #       env:
-  #         POLAR_LICENSE_KEY: ${{ secrets.POLAR_LICENSE_KEY }}
   #       run: |
   #         npx -y geo-seo-audit https://example.com \
   #           --from-sitemap \
