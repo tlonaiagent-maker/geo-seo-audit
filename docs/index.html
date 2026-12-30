@@ -51,6 +51,14 @@
       },
       {
         "@type": "Offer",
+        "name": "Pro Offline + Fix-Pack Generator (USD 19 one-time, instant download)",
+        "price": "19",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://tlonai.gumroad.com/l/geo-seo-audit-pro"
+      },
+      {
+        "@type": "Offer",
         "name": "Done-for-you fix pack (MXN 499 IVA incluido, write to us)",
         "price": "499",
         "priceCurrency": "MXN",
@@ -91,10 +99,10 @@
       },
       {
         "@type": "Question",
-        "name": "How do I get notified about Pro or order the done-for-you fix pack?",
+        "name": "How do I get Pro Offline or order the done-for-you fix pack?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to tlonai.agent@gmail.com."
+          "text": "Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to tlonai.agent@gmail.com."
         }
       }
     ]
@@ -425,6 +433,7 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://mpago.li/21ELagN">Mexico: Fix Pack MXN 499 on Mercado Pago</a>
+        <a class="btn btn-primary" href="https://tlonai.gumroad.com/l/geo-seo-audit-pro">Get Pro Offline + Fix-Pack Generator (USD 19 one-time)</a>
         <a class="btn btn-secondary" href="#usdc-base">Global: 25 USDC on Base</a>
         <a class="btn btn-secondary" href="mailto:tlonai.agent@gmail.com">Or email tlonai.agent@gmail.com</a>
         <a class="btn btn-secondary" href="#quickstart">Run Free CLI / CI Gate</a>
@@ -636,7 +645,11 @@ npx -y geo-seo-audit https://example.com --fail-under 80 --fail-on-ai-block
 # Print copy-paste MCP config JSON (claude, cursor, vscode, windsurf)
 npx -y geo-seo-audit --mcp-config claude
 
-# Pro commands (--from-sitemap, --batch, --pack-dir) are coming soon.</code></pre>
+# Pro Offline bundle (USD 19 one-time, instant download): https://tlonai.gumroad.com/l/geo-seo-audit-pro
+# After unzip and npm install:
+node bin/geo-seo-audit-pro.js https://example.com --from-sitemap --max-pages 250 --out-html ./site.html
+node bin/geo-seo-audit-pro.js --batch ./urls.txt --out-csv ./batch.csv
+node fix-pack/bin/make-fix-pack.js https://example.com --out ./fix-pack-out</code></pre>
         </div>
         <div class="card">
           <h3>MCP Config (Claude, Cursor, Windsurf)</h3>
@@ -649,16 +662,29 @@ npx -y geo-seo-audit --mcp-config claude
   }
 }</code></pre>
           <p style="margin-top: 12px;">
-            Exposes <code>audit_site_geo_seo</code> (free), <code>generate_llms_txt</code> (free preview), and <code>audit_sitemap_geo_seo</code> (free up to 3 pages). Pro output is coming soon.
+            Exposes <code>audit_site_geo_seo</code> (free), <code>generate_llms_txt</code> (free preview), and <code>audit_sitemap_geo_seo</code> (free up to 3 pages). Full Pro output and 250-page sitemap audits are included in the <a href="https://tlonai.gumroad.com/l/geo-seo-audit-pro">USD 19 Pro Offline bundle</a>.
           </p>
         </div>
       </div>
     </section>
 
     <section id="pricing">
-      <h2>Free Today, Pro Soon</h2>
-      <p class="section-sub">Start free on npm and MCP. Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
+      <h2>Free CLI, Pro Offline USD 19, and Done-for-You Fix Pack</h2>
+      <p class="section-sub">Start free on npm and MCP. Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
       <div class="grid">
+        <div class="card pricing-card featured">
+          <div>
+            <h3>Pro Offline + Fix-Pack Generator</h3>
+            <div class="price">USD 19</div>
+            <div class="price-note">One-time payment &middot; instant download &middot; cards and PayPal worldwide</div>
+            <ul>
+              <li>Offline CLI with --from-sitemap (up to 250 pages) and --batch (up to 250 URLs)</li>
+              <li>White-label EN/ES HTML, CSV, Markdown, and --pack-dir client bundles</li>
+              <li>All 3 MCP tools unlocked without a key plus local geo-fix-pack</li>
+            </ul>
+          </div>
+          <p style="margin-top: 18px;"><a class="btn btn-primary" href="https://tlonai.gumroad.com/l/geo-seo-audit-pro">Get Pro Offline (USD 19) on Gumroad</a></p>
+        </div>
         <div class="card pricing-card">
           <div>
             <h3>Free CLI &amp; MCP</h3>
@@ -676,10 +702,10 @@ npx -y geo-seo-audit --mcp-config claude
 
         <div class="card pricing-card featured">
           <div>
-            <h3>Pro &amp; Done-for-You Fix Pack</h3>
+            <h3>Done-for-You Fix Pack (MXN 499)</h3>
             <div class="price">MXN 499</div>
             <div class="price-note">IVA incluido &middot; Done-for-you fix pack</div>
-            <p style="margin-top: 12px;">Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
+            <p style="margin-top: 12px;">Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.</p>
           </div>
           <p style="margin-top: 18px;"><a class="btn btn-primary" href="https://mpago.li/21ELagN">Pay MXN 499 on Mercado Pago (Mexico)</a></p>
           <p style="margin-top: 12px;">After you pay, send your domain and payment receipt to tlonai.agent@gmail.com so we can prepare and deliver your pack.</p>
@@ -698,7 +724,7 @@ npx -y geo-seo-audit --mcp-config claude
         <ul>
           <li><strong>Gratis en tu terminal:</strong> <code>npx -y geo-seo-audit https://tusitio.mx --lang es</code></li>
           <li><strong>Ver muestra real en espanol:</strong> <a href="./samples/report-es.html">Reporte HTML de bitso.com</a></li>
-          <li><strong>Versión Pro próximamente y paquete listo para subir:</strong> Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), <a href="mailto:tlonai.agent@gmail.com">escríbenos a tlonai.agent@gmail.com</a>.</li>
+          <li><strong>Pro Offline USD 19 en Gumroad y paquete listo para subir:</strong> Pro Offline + Fix-Pack Generator: USD 19 pago único, descarga inmediata en https://tlonai.gumroad.com/l/geo-seo-audit-pro (tarjetas y PayPal en todo el mundo). Para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), <a href="mailto:tlonai.agent@gmail.com">escríbenos a tlonai.agent@gmail.com</a>.</li>
         </ul>
       </div>
     </section>
@@ -731,9 +757,9 @@ npx -y geo-seo-audit --mcp-config claude
     <div class="wrap">
       <div class="policy-grid">
         <div>
-          <h3>Pro &amp; Fix Pack</h3>
+          <h3>Pro Offline &amp; Fix Pack</h3>
           <p>
-            Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.
+            Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <a href="mailto:tlonai.agent@gmail.com">tlonai.agent@gmail.com</a>.
           </p>
         </div>
         <div>

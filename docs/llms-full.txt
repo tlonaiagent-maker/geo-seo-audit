@@ -35,14 +35,14 @@ Key flags:
 - `--lang en|es`: switch terminal and generated report language (English or Spanish).
 - `--fail-under <0-100>`: free CI gate; exits with code `3` if overall score is below threshold.
 - `--fail-on-ai-block`: free CI gate; exits with code `3` if any of the 6 tracked AI bots is disallowed at root.
-- `--from-sitemap`: Pro whole-site crawl (coming soon).
-- `--max-pages <n>`: maximum pages to crawl in `--from-sitemap` mode (coming soon).
-- `--batch <file>`: Pro batch mode (coming soon).
-- `--out-html <file>`, `--out-csv <file>`, `--out-md <file>`, `--out-robots <file>`: Pro file exports (coming soon).
-- `--pack-dir <dir>`: Pro client delivery folder (coming soon).
-- `--brand <name>`: white-label brand header for Pro exports (coming soon).
-- `--pro-key <key>`: reserved for the coming Pro version; no license keys are issued today.
-- `--verify-key`: validates a Pro key without a target URL (reserved for the coming Pro version).
+- `--from-sitemap`: whole-site crawl in the USD 19 offline Pro bundle (up to 250 pages).
+- `--max-pages <n>`: maximum pages to crawl in `--from-sitemap` mode.
+- `--batch <file>`: batch mode for up to 250 URLs in the USD 19 offline Pro bundle.
+- `--out-html <file>`, `--out-csv <file>`, `--out-md <file>`, `--out-robots <file>`: file exports in the USD 19 offline Pro bundle.
+- `--pack-dir <dir>`: white-label client delivery folder in the USD 19 offline Pro bundle.
+- `--brand <name>`: white-label brand header for offline Pro exports.
+- `--pro-key <key>`: optional in the public free CLI. The paid USD 19 offline bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro needs no key.
+- `--verify-key`: validates offline Pro status without a target URL in the paid offline bundle.
 - `--mcp-config [claude|cursor|vscode|windsurf]`: prints copy-paste MCP config JSON with a fixed key placeholder.
 - `--mcp`: starts MCP stdio JSON-RPC server.
 
@@ -50,7 +50,7 @@ Key flags:
 
 - `audit_site_geo_seo`: Free tool that audits a single public URL and returns GEO score, SEO score, overall score, 6-bot AI crawler matrix, sitemap status, JSON-LD types, and `llms.txt` compliance.
 - `generate_llms_txt`: Free preview of `llms.txt` generation and `/robots.txt` patch.
-- `audit_sitemap_geo_seo`: Discovers and audits same-origin pages from `/sitemap.xml` (free for up to 3 pages; Pro up to 250 pages is coming soon).
+- `audit_sitemap_geo_seo`: Discovers and audits same-origin pages from `/sitemap.xml` (free for up to 3 pages; up to 250 pages in the USD 19 offline Pro bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro).
 
 ## Verified Benchmark Metrics (2026-12-26)
 
@@ -63,9 +63,9 @@ Key flags:
 - Valid XML sitemap: 100.0% Global (15/15) vs 76.9% Mexico (10/13).
 - Live v0.4.0 `--from-sitemap` sample (`cliento.mx`): 105 URLs discovered, 15/15 HTTP 200, 394 ms median, Overall Site 74/100.
 
-## Pro Version & Fix Pack
+## Pro Offline Bundle & Fix Pack
 
 1. **Free CLI & MCP (`USD 0`, MIT License):** Single-URL audit, free CI gates (`--fail-under`, `--fail-on-ai-block`), 6-bot AI matrix, JSON/Markdown/MCP output.
-2. **Pro & Done-for-You Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to tlonai.agent@gmail.com (mailto:tlonai.agent@gmail.com).
+2. **Pro Offline + Fix-Pack Generator (USD 19 one-time, instant download):** https://tlonai.gumroad.com/l/geo-seo-audit-pro . Works with cards and PayPal worldwide. Includes offline --from-sitemap (up to 250 pages), --batch (up to 250 URLs), --pack-dir white-label EN/ES reports, all 3 MCP tools, and the local geo-fix-pack generator. For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to tlonai.agent@gmail.com (mailto:tlonai.agent@gmail.com).
 3. **Optional USDC on Base (self-serve):** 25 USDC for a done-for-you AI-Search Fix Pack for 1 domain, or any pay-what-you-want support amount. Address 0x211b94e1569c80B6ECDa09F564de9C7250725361, network Base (eip155:8453), token USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Email your domain and Base transaction hash to tlonai.agent@gmail.com. Optional, payments are final, no income claims.
 4. **Fix Pack MXN 499 IVA incluido (Mexico, Mercado Pago):** https://mpago.li/21ELagN . After you pay, send your domain and payment receipt to tlonai.agent@gmail.com so we can prepare and deliver your pack.
