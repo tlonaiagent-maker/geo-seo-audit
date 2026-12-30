@@ -115,7 +115,7 @@ Options:
   --fail-under <0..100> Exit code 3 if overall score is below threshold or fetch fails (CI gate)
   --fail-on-ai-block    Exit code 3 if robots.txt blocks any of the 6 tracked AI bots (CI gate)
   --lang <en|es>        Report language: en (default) or es (Mexico / LatAm)
-  --pro-key <key>       Pro License Key (Pro features are coming soon)
+  --pro-key <key>       Optional Pro key (the USD 19 offline bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro needs no key)
   --org-id <uuid>       Pro license organization ID override (optional)
   --benefit-id <uuid>   Pro license benefit UUID override (optional)
   --out-html <path>     Write standalone white-label HTML report (single, batch, or sitemap) [Pro]
@@ -344,8 +344,8 @@ export function formatTerminalSummary(audit, lang = 'en', isPro = false, launchC
     lines.push('');
     lines.push(
       lang === 'es'
-        ? `Versión Pro próximamente. Paquete AI-Search Fix Pack listo para subir (escribimos tu llms.txt, datos estructurados y etiquetas Open Graph): 25 USDC en Base, pago directo en ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Opción México o por correo (MXN 499 IVA incluido): escríbenos a ${contact}.`
-        : `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${contact}.`
+        ? `Pro Offline + Fix-Pack Generator: USD 19 pago único, descarga inmediata en https://tlonai.gumroad.com/l/geo-seo-audit-pro (tarjetas y PayPal en todo el mundo). Paquete AI-Search Fix Pack listo para subir (escribimos tu llms.txt, datos estructurados y etiquetas Open Graph): 25 USDC en Base, pago directo en ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Opción México o por correo (MXN 499 IVA incluido): escríbenos a ${contact}.`
+        : `Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${contact}.`
     );
     if (links.websiteUrl) {
       lines.push(
@@ -446,7 +446,7 @@ async function main() {
         `Pro feature requested (--from-sitemap, --batch, --out-html, --out-csv, --out-llms, --out-robots, or --pack-dir), but Pro license validation failed: ${validation.message}`
       );
       console.error(
-        'Pro features are coming soon. No Pro license keys are issued today.'
+        'Download the USD 19 offline Pro bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro. The paid offline bundle is unlocked without a key.'
       );
       process.exit(2);
     }
