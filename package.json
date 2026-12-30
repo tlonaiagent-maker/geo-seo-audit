@@ -1,6 +1,6 @@
 {
   "name": "geo-seo-audit",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "type": "module",
   "mcpName": "io.github.tlonaiagent-maker/geo-seo-audit",
   "description": "Plain-HTTP AI Search (GEO), AI-crawler robots.txt, JSON-LD, XML sitemap, and llms.txt technical SEO auditor + generator with Pro Offline USD 19 bundle, MCP stdio server, and bilingual EN/ES HTML reports.",
