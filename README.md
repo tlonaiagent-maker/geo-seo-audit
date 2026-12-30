@@ -1,4 +1,4 @@
-# geo-seo-audit (v0.4.2)
+# geo-seo-audit (v0.4.3)
 
 [![tlonaiagent-maker/geo-seo-audit MCP server](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit/badges/score.svg)](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91)
@@ -32,7 +32,7 @@ For any public website URL, `geo-seo-audit` fetches the homepage, `/robots.txt`,
 
 ## 1-Click Claude Desktop (.mcpb) and Official MCP Registry
 
-- **1-click Claude Desktop bundle (.mcpb):** [geo-seo-audit-0.4.2.mcpb](https://github.com/tlonaiagent-maker/geo-seo-audit/releases/download/v0.4.2/geo-seo-audit-0.4.2.mcpb). Download it and open it with Claude Desktop.
+- **1-click Claude Desktop bundle (.mcpb):** [geo-seo-audit-0.4.3.mcpb](https://github.com/tlonaiagent-maker/geo-seo-audit/releases/download/v0.4.3/geo-seo-audit-0.4.3.mcpb). Download it and open it with Claude Desktop.
 - **Official MCP Registry:** `io.github.tlonaiagent-maker/geo-seo-audit` ([registry entry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.tlonaiagent-maker/geo-seo-audit)).
 - **Glama (Grade B):** [glama.ai listing](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit).
 - **CLI from GitHub:** `npx -y github:tlonaiagent-maker/geo-seo-audit https://example.com`. The package is installed from GitHub, not from npm.
