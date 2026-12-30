@@ -508,7 +508,7 @@
           <p>
             Add <code>--fail-under 80 --fail-on-ai-block</code> to fail builds with exit code <code>3</code> if your score regresses or <code>/robots.txt</code> disallows <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code>, or <code>CCBot</code>.
           </p>
-          <pre><code>npx -y geo-seo-audit https://example.com \
+          <pre><code>npx -y github:tlonaiagent-maker/geo-seo-audit https://example.com \
   --fail-under 80 \
   --fail-on-ai-block</code></pre>
         </div>
@@ -632,6 +632,15 @@
       </div>
     </section>
 
+    <section id="mcpb-install">
+      <h2>1-Click Claude Desktop (.mcpb) and Official MCP Registry</h2>
+      <ul>
+        <li><a href="https://github.com/tlonaiagent-maker/geo-seo-audit/releases/download/v0.4.2/geo-seo-audit-0.4.2.mcpb">Download the .mcpb bundle (geo-seo-audit-0.4.2.mcpb)</a> and open it with Claude Desktop.</li>
+        <li>Official MCP Registry: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.tlonaiagent-maker/geo-seo-audit"><code>io.github.tlonaiagent-maker/geo-seo-audit</code></a></li>
+        <li><a href="https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit">Glama (Grade B)</a></li>
+        <li>From your terminal: <code>npx -y github:tlonaiagent-maker/geo-seo-audit https://example.com</code></li>
+      </ul>
+    </section>
     <section id="quickstart">
       <h2>Quick Start: CLI &amp; MCP Server</h2>
       <p class="section-sub">Requires Node.js 22 or newer. Run a free audit in one command or wire it into Claude Desktop, Cursor, or Windsurf.</p>
@@ -639,11 +648,11 @@
         <div class="card">
           <h3>CLI Usage (npx)</h3>
           <pre><code># Free single-site audit &amp; CI regression gate (exit code 3 on failure)
-npx -y geo-seo-audit https://example.com
-npx -y geo-seo-audit https://example.com --fail-under 80 --fail-on-ai-block
+npx -y github:tlonaiagent-maker/geo-seo-audit https://example.com
+npx -y github:tlonaiagent-maker/geo-seo-audit https://example.com --fail-under 80 --fail-on-ai-block
 
 # Print copy-paste MCP config JSON (claude, cursor, vscode, windsurf)
-npx -y geo-seo-audit --mcp-config claude
+npx -y github:tlonaiagent-maker/geo-seo-audit --mcp-config claude
 
 # Pro Offline bundle (USD 19 one-time, instant download): https://tlonai.gumroad.com/l/geo-seo-audit-pro
 # After unzip and npm install:
@@ -657,7 +666,7 @@ node fix-pack/bin/make-fix-pack.js https://example.com --out ./fix-pack-out</cod
   "mcpServers": {
     "geo-seo-audit": {
       "command": "npx",
-      "args": ["-y", "geo-seo-audit", "--mcp"]
+      "args": ["-y", "github:tlonaiagent-maker/geo-seo-audit", "--mcp"]
     }
   }
 }</code></pre>
@@ -722,7 +731,7 @@ node fix-pack/bin/make-fix-pack.js https://example.com --out ./fix-pack-out</cod
           valida tu <code>/sitemap.xml</code>, metadatos HTML y datos estructurados JSON-LD, y recibe tu archivo <code>/llms.txt</code> listo para publicar.
         </p>
         <ul>
-          <li><strong>Gratis en tu terminal:</strong> <code>npx -y geo-seo-audit https://tusitio.mx --lang es</code></li>
+          <li><strong>Gratis en tu terminal:</strong> <code>npx -y github:tlonaiagent-maker/geo-seo-audit https://tusitio.mx --lang es</code></li>
           <li><strong>Ver muestra real en espanol:</strong> <a href="./samples/report-es.html">Reporte HTML de bitso.com</a></li>
           <li><strong>Pro Offline USD 19 en Gumroad y paquete listo para subir:</strong> Pro Offline + Fix-Pack Generator: USD 19 pago único, descarga inmediata en https://tlonai.gumroad.com/l/geo-seo-audit-pro (tarjetas y PayPal en todo el mundo). Para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), <a href="mailto:tlonai.agent@gmail.com">escríbenos a tlonai.agent@gmail.com</a>.</li>
         </ul>
