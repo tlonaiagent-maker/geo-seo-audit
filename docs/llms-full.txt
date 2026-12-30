@@ -1,4 +1,4 @@
-# geo-seo-audit v0.4.2 (Full Reference)
+# geo-seo-audit v0.4.3 (Full Reference)
 
 > Plain-HTTP AI-crawler robots.txt, whole-site XML sitemap, JSON-LD schema, CI regression gate, and llmstxt.org technical SEO auditor and MCP stdio server built for Node.js 22+ with only one runtime dependency (`cheerio`).
 
