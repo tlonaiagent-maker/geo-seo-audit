@@ -35,7 +35,7 @@ export const MCP_TOOLS = [
   {
     name: 'generate_llms_txt',
     description:
-      'Generate an llmstxt.org-compliant /llms.txt file and /robots.txt AI-crawler patch from real fetched site data. Full Pro output is coming soon.',
+      'Generate an llmstxt.org-compliant /llms.txt file and /robots.txt AI-crawler patch from real fetched site data. Full Pro output is included in the USD 19 offline bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -45,7 +45,7 @@ export const MCP_TOOLS = [
         },
         proKey: {
           type: 'string',
-          description: 'Optional Pro license key (Pro features are coming soon).',
+          description: 'Optional Pro license key (the paid offline bundle needs no key).',
         },
         organizationId: {
           type: 'string',
@@ -62,7 +62,7 @@ export const MCP_TOOLS = [
   {
     name: 'audit_sitemap_geo_seo',
     description:
-      'Discover and audit same-origin pages from /sitemap.xml (or sitemapindex) for duplicate titles/meta descriptions, missing H1/canonical/JSON-LD, non-200 links, and slow pages. Free for up to 3 pages; Pro up to 250 pages is coming soon.',
+      'Discover and audit same-origin pages from /sitemap.xml (or sitemapindex) for duplicate titles/meta descriptions, missing H1/canonical/JSON-LD, non-200 links, and slow pages. Free for up to 3 pages; up to 250 pages in the USD 19 offline bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -225,8 +225,8 @@ export async function handleMcpRequest(message, deps = {}) {
         const usdcUrl = links.websiteUrl ? `${links.websiteUrl}#usdc-base` : 'the #usdc-base section of our website';
         const upgradeParts = [
           supportEmail
-            ? `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${supportEmail} (mailto:${supportEmail}).`
-            : `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.`,
+            ? `Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${supportEmail} (mailto:${supportEmail}).`
+            : `Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.`,
         ];
         if (links.websiteUrl) upgradeParts.push(`Docs & samples: ${links.websiteUrl}`);
 
@@ -309,8 +309,8 @@ export async function handleMcpRequest(message, deps = {}) {
         if (requestedMaxPages > 3 && !isPro) {
           const upgradeParts = [
             supportEmail
-              ? `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${supportEmail} (mailto:${supportEmail}).`
-              : `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.`,
+              ? `Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${supportEmail} (mailto:${supportEmail}).`
+              : `Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.`,
           ];
           if (links.websiteUrl) upgradeParts.push(`Docs & samples: ${links.websiteUrl}`);
 
@@ -325,7 +325,7 @@ export async function handleMcpRequest(message, deps = {}) {
                   text: JSON.stringify(
                     {
                       error:
-                        'audit_sitemap_geo_seo is free for up to 3 sitemap pages. Pro up to 250 pages is coming soon.',
+                        'audit_sitemap_geo_seo is free for up to 3 sitemap pages. The USD 19 offline Pro bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro audits up to 250 pages.',
                       tier: 'free',
                       licenseReason: licenseInfo.reason || 'no_key_provided',
                       licenseMessage: licenseInfo.message || null,
@@ -357,7 +357,7 @@ export async function handleMcpRequest(message, deps = {}) {
 
         if (!isPro && !sitemapAudit.error && pagesDiscovered > 3) {
           const upgradeParts = [
-            `Sitemap discovery found ${pagesDiscovered} URLs (Free tier audited ${sitemapAudit?.summary?.pagesAudited ?? requestedMaxPages}). ${supportEmail ? `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${supportEmail} (mailto:${supportEmail}).` : `Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.`}`,
+            `Sitemap discovery found ${pagesDiscovered} URLs (Free tier audited ${sitemapAudit?.summary?.pagesAudited ?? requestedMaxPages}). ${supportEmail ? `Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to ${supportEmail} (mailto:${supportEmail}).` : `Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at ${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.`}`,
           ];
           if (links.websiteUrl) upgradeParts.push(`Docs & samples: ${links.websiteUrl}`);
           payload.upgradeNote = upgradeParts.join(' ');
