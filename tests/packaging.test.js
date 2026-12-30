@@ -24,14 +24,14 @@ const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const CLI_PATH = path.join(ROOT, 'bin', 'geo-seo-audit.js');
 const STAMPER_PATH = path.join(ROOT, 'scripts', 'configure-launch.js');
 
-test('symlinked CLI execution runs --help and prints v0.4.2 usage', async () => {
+test('symlinked CLI execution runs --help and prints v0.4.3 usage', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'geo-seo-symlink-'));
   const symlinkPath = path.join(tmpDir, 'geo-seo-audit');
   try {
     await fs.symlink(CLI_PATH, symlinkPath);
     const { stdout, stderr } = await execFileAsync(process.execPath, [symlinkPath, '--help']);
     assert.equal(stderr, '');
-    assert.match(stdout, /geo-seo-audit v0\.4\.2/);
+    assert.match(stdout, /geo-seo-audit v0\.4\.3/);
     assert.match(stdout, /Usage:/);
     assert.match(stdout, /--from-sitemap/);
     assert.match(stdout, /--fail-under/);
@@ -163,16 +163,16 @@ test('src/config.js resolves placeholders to empty and supports stamped POLAR_OR
   }
 });
 
-test('package.json, server.json, .actor/actor.json, LICENSE, and MCP SERVER_INFO are synced at v0.4.2', async () => {
+test('package.json, server.json, .actor/actor.json, LICENSE, and MCP SERVER_INFO are synced at v0.4.3', async () => {
   const pkg = JSON.parse(await fs.readFile(path.join(ROOT, 'package.json'), 'utf8'));
   const serverJson = JSON.parse(await fs.readFile(path.join(ROOT, 'server.json'), 'utf8'));
   const actorJson = JSON.parse(await fs.readFile(path.join(ROOT, '.actor/actor.json'), 'utf8'));
   const licenseText = await fs.readFile(path.join(ROOT, 'LICENSE'), 'utf8');
 
-  assert.equal(pkg.version, '0.4.2');
-  assert.equal(serverJson.version, '0.4.2');
-  assert.equal(actorJson.version, '0.4.2');
-  assert.equal(SERVER_INFO.version, '0.4.2');
+  assert.equal(pkg.version, '0.4.3');
+  assert.equal(serverJson.version, '0.4.3');
+  assert.equal(actorJson.version, '0.4.3');
+  assert.equal(SERVER_INFO.version, '0.4.3');
   assert.equal(pkg.mcpName, serverJson.name);
   assert.deepEqual(pkg.files, ['bin/', 'src/', 'README.md', 'LICENSE']);
   assert.deepEqual(Object.keys(pkg.dependencies), ['cheerio']);
@@ -184,7 +184,7 @@ test('package.json, server.json, .actor/actor.json, LICENSE, and MCP SERVER_INFO
   assert.equal(serverJson.packages.length, 1);
   assert.equal(serverJson.packages[0].registryType, 'npm');
   assert.equal(serverJson.packages[0].identifier, 'geo-seo-audit');
-  assert.equal(serverJson.packages[0].version, '0.4.2');
+  assert.equal(serverJson.packages[0].version, '0.4.3');
   assert.equal(serverJson.packages[0].transport.type, 'stdio');
   assert.equal(serverJson.packages[0].packageArguments[0].value, '--mcp');
 });
@@ -268,7 +268,7 @@ test('docs/ static GitHub Pages site and benchmark-2026.html have zero external 
   }
 
   assert.ok(html.includes('./benchmark-2026.html'), 'docs/index.html missing link to ./benchmark-2026.html');
-  assert.ok(html.includes('v0.4.2'), 'docs/index.html should reference v0.4.2');
+  assert.ok(html.includes('v0.4.3'), 'docs/index.html should reference v0.4.3');
   assert.ok(benchHtml.includes('2026-12-26'), 'docs/benchmark-2026.html missing exact date 2026-12-26');
   assert.ok(benchHtml.includes('N=30'), 'docs/benchmark-2026.html missing N=30 sample note');
 
