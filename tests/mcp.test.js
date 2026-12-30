@@ -95,7 +95,7 @@ test('MCP stdio server handles initialize, tools/list, and tools/call in real ch
     // 1. initialize
     const initRes = await rpc(1, 'initialize', { protocolVersion: '2024-11-05', clientInfo: { name: 'test' } });
     assert.equal(initRes.result.serverInfo.name, 'geo-seo-audit');
-    assert.equal(initRes.result.serverInfo.version, '0.4.2');
+    assert.equal(initRes.result.serverInfo.version, '0.4.3');
     assert.ok(initRes.result.capabilities.tools);
 
     // 2. tools/list
@@ -160,7 +160,7 @@ const STAMPED_LAUNCH_CONFIG = {
 };
 
 test('v0.4.2-1: MCP_TOOLS exposes audit_sitemap_geo_seo with expected schema and SERVER_INFO v0.4.2', () => {
-  assert.equal(SERVER_INFO.version, '0.4.2');
+  assert.equal(SERVER_INFO.version, '0.4.3');
   const sitemapTool = MCP_TOOLS.find((t) => t.name === 'audit_sitemap_geo_seo');
   assert.ok(sitemapTool);
   assert.deepEqual(sitemapTool.inputSchema.required, ['url']);
@@ -419,4 +419,65 @@ test('v0.4.2-7: audit_sitemap_geo_seo validates invalid maxPages/missing url and
   assert.equal(llmsRes.result.isError, false);
   assert.deepEqual(seenBenefitIds, ['44444444-5555-4666-8777-888888888888']);
   assert.equal(JSON.parse(llmsRes.result.content[0].text).tier, 'pro');
+});
+
+test('v0.4.3-1: audit_site_geo_seo keeps every audit field and adds a Gumroad upgradeNote when configured', async () => {
+  const gum = 'https://tlonai.gumroad.com/l/geo-seo-audit-pro';
+  const audit = { url: 'https://demo.mx/', domain: 'demo.mx', geoScore: 71, seoScore: 80, error: null };
+  const res = await handleMcpRequest(
+    { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'audit_site_geo_seo', arguments: { url: 'demo.mx' } } },
+    { auditSiteFn: async () => audit, launchConfig: { polarCheckoutUrl: gum, websiteUrl: 'https://tlonaiagent-maker.github.io/geo-seo-audit/' } }
+  );
+  assert.equal(res.result.isError, false);
+  const body = JSON.parse(res.result.content[0].text);
+  for (const [k, v] of Object.entries(audit)) assert.deepEqual(body[k], v);
+  assert.ok(body.upgradeNote.includes(gum));
+  assert.ok(body.upgradeNote.includes('https://tlonaiagent-maker.github.io/geo-seo-audit/'));
+});
+
+test('v0.4.3-2: audit_site_geo_seo omits upgradeNote when the audit errors', async () => {
+  const res = await handleMcpRequest(
+    { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'audit_site_geo_seo', arguments: { url: 'bad.invalid' } } },
+    { auditSiteFn: async () => ({ url: 'bad.invalid', error: 'fetch failed' }) }
+  );
+  assert.equal(res.result.isError, true);
+  const body = JSON.parse(res.result.content[0].text);
+  assert.equal(body.error, 'fetch failed');
+  assert.equal('upgradeNote' in body, false);
+});
+
+test('v0.4.3-3: mcp-server.js has no coming Pro tier copy and SERVER_INFO is 0.4.3', async () => {
+  const fs = await import('node:fs/promises');
+  const src = await fs.readFile(new URL('../src/mcp-server.js', import.meta.url), 'utf8');
+  assert.equal(src.split('coming Pro tier').length - 1, 0);
+  assert.equal(SERVER_INFO.version, '0.4.3');
+});
+
+test('v0.4.3-4: configure-launch stamps free-launch and Gumroad audit upgrade copy with no banned terms', async () => {
+  const fs = await import('node:fs/promises');
+  const { configureLaunch } = await import('../scripts/configure-launch.js');
+  const os = await import('node:os');
+  const { spawnSync } = await import('node:child_process');
+  const gum = 'https://tlonai.gumroad.com/l/geo-seo-audit-pro';
+  async function stamp(extra) {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'v043-stamp-'));
+    const root = path.resolve(new URL('..', import.meta.url).pathname);
+    const r = spawnSync('cp', ['-r', ...(await fs.readdir(root)).filter((n) => !['node_modules', 'dist', '.git'].includes(n)).map((n) => path.join(root, n)), dir]);
+    assert.equal(r.status, 0);
+    await configureLaunch({ dir, githubUser: 'tlonaiagent-maker', supportEmail: 'help@example.com', freeLaunch: true, ...extra });
+    return { dir, src: await fs.readFile(path.join(dir, 'src', 'mcp-server.js'), 'utf8') };
+  }
+  const bare = await stamp({});
+  const withGum = await stamp({ gumroadProUrl: gum, mpFixpackUrl: 'https://mpago.li/21ELagN' });
+  try {
+    assert.ok(!/example\.invalid/i.test(bare.src));
+    assert.ok(!bare.src.includes('USD 0'));
+    assert.ok(!bare.src.includes('coming Pro tier'));
+    assert.ok(withGum.src.includes(`USD 0 one-time instant download at ${gum}`));
+    assert.ok(withGum.src.includes('https://mpago.li/21ELagN'));
+    assert.ok(!/example\.invalid/i.test(withGum.src));
+  } finally {
+    await fs.rm(bare.dir, { recursive: true, force: true });
+    await fs.rm(withGum.dir, { recursive: true, force: true });
+  }
 });
