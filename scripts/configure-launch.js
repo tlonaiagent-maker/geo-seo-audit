@@ -12,6 +12,7 @@ export const TARGET_FILES = [
   'docs/index.html',
   'docs/es/index.html',
   'docs/benchmark-2026.html',
+  'docs/base-defi-benchmark.html',
   'docs/robots.txt',
   'docs/sitemap.xml',
   'docs/llms.txt',
@@ -37,6 +38,7 @@ export const FREE_LAUNCH_EXTRA_FILES = [
   'tests/packaging.test.js',
   'tests/sitemap-ci.test.js',
   'tests/v042.test.js',
+  'tests/gumroad-pro.test.js',
 ];
 
 export const PLACEHOLDER_KEYS = [
@@ -63,6 +65,18 @@ export const FREE_LAUNCH_FILES_WITH_MAILTO = [
   'docs/llms.txt',
   'docs/llms-full.txt',
 ];
+
+export const MP_FIXPACK_ALLOWED_HOSTS = ['mpago.li', 'www.paymentprovider.com.mx'];
+export const GUMROAD_PRO_ALLOWED_HOSTS = ['tlonai.gumroad.com'];
+
+export function isValidGumroadProUrl(raw) {
+  if (!isValidHttpsUrl(raw)) return false;
+  try {
+    return GUMROAD_PRO_ALLOWED_HOSTS.includes(new URL(raw).hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
 
 export const FREE_LAUNCH_FORBIDDEN_URL_RE =
   /(?:buy\.example\.invalid|example\.invalid\/checkout|mpago\.la|paymentprovider\.com|mercadolibre\.com)/i;
@@ -93,6 +107,8 @@ Options:
   --polar-benefit-id <uuid>   Optional example.invalid License Key Benefit UUIDv4 (defaults to empty string)
   --polar-url <url>           example.invalid Checkout Link URL (required unless --free-launch)
   --mp-url <url>              Payment provider Link de pago URL (required unless --free-launch)
+  --mp-fixpack-url <url>      Live MXN 499 Payment provider link for --free-launch only (host mpago.li or www.paymentprovider.com.mx)
+  --gumroad-pro-url <url>     Live USD 0 Gumroad Pro Offline link for --free-launch only (host tlonai.gumroad.com)
   --support-email <email>     Public support email address
   --free-launch               Replace all paid checkout links with support email mailto lines
   --dir <path>                Target geo-seo-audit directory (defaults to package root)
@@ -109,6 +125,8 @@ export function parseArgs(argv) {
     polarBenefitId: '',
     polarUrl: '',
     mpUrl: '',
+    mpFixpackUrl: '',
+    gumroadProUrl: '',
     supportEmail: '',
     dir: defaultDir,
     dryRun: false,
@@ -126,6 +144,8 @@ export function parseArgs(argv) {
     else if (token === '--polar-benefit-id') args.polarBenefitId = argv[++i] || '';
     else if (token === '--polar-url') args.polarUrl = argv[++i] || '';
     else if (token === '--mp-url') args.mpUrl = argv[++i] || '';
+    else if (token === '--mp-fixpack-url') args.mpFixpackUrl = argv[++i] || '';
+    else if (token === '--gumroad-pro-url') args.gumroadProUrl = argv[++i] || '';
     else if (token === '--support-email') args.supportEmail = argv[++i] || '';
     else if (token === '--dir') args.dir = path.resolve(argv[++i] || defaultDir);
     else {
@@ -146,8 +166,31 @@ function isValidHttpsUrl(raw) {
   }
 }
 
+function isValidMpFixpackUrl(raw) {
+  if (!isValidHttpsUrl(raw)) return false;
+  try {
+    return MP_FIXPACK_ALLOWED_HOSTS.includes(new URL(raw).hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
 export function validateOptions(opts) {
   const errors = [];
+  if (opts.mpFixpackUrl) {
+    if (!opts.freeLaunch) {
+      errors.push('--mp-fixpack-url is only supported together with --free-launch.');
+    } else if (!isValidMpFixpackUrl(opts.mpFixpackUrl)) {
+      errors.push('Invalid --mp-fixpack-url (expected clean https:// URL on mpago.li or www.paymentprovider.com.mx).');
+    }
+  }
+  if (opts.gumroadProUrl) {
+    if (!opts.freeLaunch) {
+      errors.push('--gumroad-pro-url is only supported together with --free-launch.');
+    } else if (!isValidGumroadProUrl(opts.gumroadProUrl)) {
+      errors.push('Invalid --gumroad-pro-url (expected clean https:// URL on tlonai.gumroad.com).');
+    }
+  }
   if (!GITHUB_USER_RE.test(String(opts.githubUser || ''))) {
     errors.push('Invalid or missing --github-user (expected GitHub username: letters, digits, hyphens).');
   }
@@ -196,7 +239,9 @@ function buildFreeReadme() {
     '',
     '- **Website & Live Sample Reports:** https://<GITHUB_USER>.github.io/geo-seo-audit/',
     '- **2026 Global + Mexico Benchmark Study (N=30):** https://<GITHUB_USER>.github.io/geo-seo-audit/benchmark-2026.html',
+    '- **Base DeFi AI-Search Benchmark (240 protocol sites):** https://<GITHUB_USER>.github.io/geo-seo-audit/base-defi-benchmark.html',
     '- **Source Code:** https://github.com/<GITHUB_USER>/geo-seo-audit',
+    '- **Apify Store (Cloud Actor):** https://apify.com/aitlonstudio/geo-seo-audit',
     '- **Pro & Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [<SUPPORT_EMAIL>](mailto:<SUPPORT_EMAIL>).',
     '- **Support:** [<SUPPORT_EMAIL>](mailto:<SUPPORT_EMAIL>)',
     '',
@@ -276,6 +321,16 @@ function buildFreeReadme() {
     '- **Auditoría gratuita:** Ejecuta `npx -y geo-seo-audit https://tusitio.mx --lang es` desde tu terminal.',
     '- **Versión Pro próximamente y paquete listo para subir:** Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a [<SUPPORT_EMAIL>](mailto:<SUPPORT_EMAIL>).',
     '',
+    '## Direct Self-Serve Option: USDC on Base (Optional)',
+    '',
+    'Aitlon Studio is an AI-assisted studio. This option is completely optional, and the free CLI and MCP server stay free. Pay **25 USDC on Base** for a done-for-you AI-Search Fix Pack for 1 domain, then email your domain and your Base transaction hash to <SUPPORT_EMAIL>. You can also send any optional pay-what-you-want support amount. All payments are final. We make no income claims.',
+    '',
+    '- **Address:** `0x211b94e1569c80B6ECDa09F564de9C7250725361`',
+    '- **Network:** Base (eip155:8453)',
+    '- **Token:** USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)',
+    '- Send only USDC on the Base network. Other tokens or networks can be lost for good.',
+    '- Scan or copy from the landing page: https://<GITHUB_USER>.github.io/geo-seo-audit/#usdc-base',
+    '',
     '## Local Development & Testing',
     '',
     '```bash',
@@ -302,16 +357,19 @@ function buildFreeLlmsTxt() {
     '- [Landing Page & Quick Start](https://<GITHUB_USER>.github.io/geo-seo-audit/): CLI commands, MCP setup, benchmark summary, and contact info.',
     '- [Página en Español (México)](https://<GITHUB_USER>.github.io/geo-seo-audit/es/): Auditoría GEO y SEO técnico en México, prueba viva MX/LatAm y preguntas frecuentes.',
     '- [2026 Global + Mexico GEO & SEO Benchmark (N=30)](https://<GITHUB_USER>.github.io/geo-seo-audit/benchmark-2026.html): Verified 30-site plain-HTTP study (28/30 fetched, 952 ms median).',
+    '- [Base DeFi AI-Search Benchmark](https://<GITHUB_USER>.github.io/geo-seo-audit/base-defi-benchmark.html): 240 Base DeFi protocol sites checked, 24 of 28 audited sites lacked a compliant llms.txt, 12 verified fix packs.',
     '- [Expanded Markdown Reference (llms-full.txt)](https://<GITHUB_USER>.github.io/geo-seo-audit/llms-full.txt): Full CLI flags, MCP tools, verified metrics, and contact details.',
     '- [Whole-Site Sitemap Audit Sample (EN HTML)](https://<GITHUB_USER>.github.io/geo-seo-audit/samples/sitemap-audit-en.html): Live 15-page `--from-sitemap` crawl of `cliento.mx`.',
     '- [Single-Site White-Label Sample (EN HTML)](https://<GITHUB_USER>.github.io/geo-seo-audit/samples/report-en.html): Live benchmark report (100/100 GEO + 100/100 SEO).',
     '- [Spanish Client Report Sample (ES HTML)](https://<GITHUB_USER>.github.io/geo-seo-audit/samples/report-es.html): Live `bitso.com` Spanish report.',
+    '- [Apify Store Cloud Actor](https://apify.com/aitlonstudio/geo-seo-audit): Run the audit in the cloud, no install.',
     '- [Generated llms.txt Sample](https://<GITHUB_USER>.github.io/geo-seo-audit/samples/llms.txt): Sample `llmstxt.org` Markdown export.',
     '',
     '## Source, Pro & Support',
     '',
     '- [GitHub Repository (MIT License)](https://github.com/<GITHUB_USER>/geo-seo-audit): Source code, tests, and GitHub Actions CI gate template.',
     '- [Pro version and fix pack](mailto:<SUPPORT_EMAIL>): Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <SUPPORT_EMAIL>.',
+    '- [Optional USDC on Base (25 USDC fix pack for 1 domain)](https://<GITHUB_USER>.github.io/geo-seo-audit/#usdc-base): Address 0x211b94e1569c80B6ECDa09F564de9C7250725361 on Base (eip155:8453), token USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Optional, payments are final.',
     '- [Support Email](mailto:<SUPPORT_EMAIL>): Questions and support.',
     '',
   ].join('\n');
@@ -329,7 +387,9 @@ function buildFreeLlmsFullTxt() {
     '',
     '- Landing page: https://<GITHUB_USER>.github.io/geo-seo-audit/',
     '- 30-site Global + Mexico study: https://<GITHUB_USER>.github.io/geo-seo-audit/benchmark-2026.html',
+    '- Base DeFi AI-Search Benchmark (240 sites): https://<GITHUB_USER>.github.io/geo-seo-audit/base-defi-benchmark.html',
     '- GitHub repository: https://github.com/<GITHUB_USER>/geo-seo-audit',
+    '- Apify Store Cloud Actor: https://apify.com/aitlonstudio/geo-seo-audit',
     '- License: MIT',
     '- Support email: <SUPPORT_EMAIL>',
     '',
@@ -386,6 +446,7 @@ function buildFreeLlmsFullTxt() {
     '',
     '1. **Free CLI & MCP (`USD 0`, MIT License):** Single-URL audit, free CI gates (`--fail-under`, `--fail-on-ai-block`), 6-bot AI matrix, JSON/Markdown/MCP output.',
     '2. **Pro & Done-for-You Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <SUPPORT_EMAIL> (mailto:<SUPPORT_EMAIL>).',
+    '3. **Optional USDC on Base (self-serve):** 25 USDC for a done-for-you AI-Search Fix Pack for 1 domain, or any pay-what-you-want support amount. Address 0x211b94e1569c80B6ECDa09F564de9C7250725361, network Base (eip155:8453), token USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Email your domain and Base transaction hash to <SUPPORT_EMAIL>. Optional, payments are final, no income claims.',
     '',
   ].join('\n');
 }
@@ -903,11 +964,12 @@ function transformBin(text) {
     const links = getConfiguredLaunchLinks(launchConfig);
     const supportEmail = links.supportEmail || '';
     const contact = supportEmail ? \`\${supportEmail} (mailto:\${supportEmail})\` : 'our support email';
+    const usdcUrl = links.websiteUrl ? \`\${links.websiteUrl}#usdc-base\` : 'the #usdc-base section of our website';
     lines.push('');
     lines.push(
       lang === 'es'
-        ? \`Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a \${contact}.\`
-        : \`Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to \${contact}.\`
+        ? \`Versión Pro próximamente. Paquete AI-Search Fix Pack listo para subir (escribimos tu llms.txt, datos estructurados y etiquetas Open Graph): 25 USDC en Base, pago directo en \${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Opción México o por correo (MXN 499 IVA incluido): escríbenos a \${contact}.\`
+        : \`Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at \${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to \${contact}.\`
     );
     if (links.websiteUrl) {
       lines.push(
@@ -963,10 +1025,11 @@ function transformMcpServer(text) {
         if (links.websiteUrl) upgradeParts.push(\`Docs & samples: \${links.websiteUrl}\`);`,
     `        const links = getConfiguredLaunchLinks(launchConfig);
         const supportEmail = links.supportEmail;
+        const usdcUrl = links.websiteUrl ? \`\${links.websiteUrl}#usdc-base\` : 'the #usdc-base section of our website';
         const upgradeParts = [
           supportEmail
-            ? \`Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to \${supportEmail} (mailto:\${supportEmail}).\`
-            : 'Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), contact support by email.',
+            ? \`Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at \${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to \${supportEmail} (mailto:\${supportEmail}).\`
+            : \`Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at \${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.\`,
         ];
         if (links.websiteUrl) upgradeParts.push(\`Docs & samples: \${links.websiteUrl}\`);`
   );
@@ -985,12 +1048,13 @@ function transformMcpServer(text) {
     `        const isPro = licenseInfo.valid === true;
         const links = getConfiguredLaunchLinks(launchConfig);
         const supportEmail = links.supportEmail;
+        const usdcUrl = links.websiteUrl ? \`\${links.websiteUrl}#usdc-base\` : 'the #usdc-base section of our website';
 
         if (requestedMaxPages > 3 && !isPro) {
           const upgradeParts = [
             supportEmail
-              ? \`Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to \${supportEmail} (mailto:\${supportEmail}).\`
-              : 'Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), contact support by email.',
+              ? \`Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at \${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to \${supportEmail} (mailto:\${supportEmail}).\`
+              : \`Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at \${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.\`,
           ];
           if (links.websiteUrl) upgradeParts.push(\`Docs & samples: \${links.websiteUrl}\`);`
   );
@@ -1009,7 +1073,7 @@ function transformMcpServer(text) {
           if (links.polarCheckoutUrl) upgradeParts.push(\`Get Pro: \${links.polarCheckoutUrl}\`);
           if (links.websiteUrl) upgradeParts.push(\`Docs & samples: \${links.websiteUrl}\`);`,
     `          const upgradeParts = [
-            \`Sitemap discovery found \${pagesDiscovered} URLs (Free tier audited \${sitemapAudit?.summary?.pagesAudited ?? requestedMaxPages}). \${supportEmail ? \`Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to \${supportEmail} (mailto:\${supportEmail}).\` : 'Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), contact support by email.'}\`,
+            \`Sitemap discovery found \${pagesDiscovered} URLs (Free tier audited \${sitemapAudit?.summary?.pagesAudited ?? requestedMaxPages}). \${supportEmail ? \`Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at \${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): write to \${supportEmail} (mailto:\${supportEmail}).\` : \`Pro version coming soon. Done-for-you AI-Search Fix Pack (we write your llms.txt, structured data and Open Graph tags): 25 USDC on Base, self-serve at \${usdcUrl} (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361). Mexico or email option (MXN 499 IVA incluido): contact support by email.\`}\`,
           ];
           if (links.websiteUrl) upgradeParts.push(\`Docs & samples: \${links.websiteUrl}\`);`
   );
@@ -1116,6 +1180,296 @@ function applyFreeLaunchTransforms(relPath, text) {
   return text;
 }
 
+function applyMpFixpack(relPath, text, url) {
+  const mail = 'mailto:<SUPPORT_EMAIL>';
+  const esNote = 'Tras completar tu pago, envía tu dominio y comprobante a <SUPPORT_EMAIL> para preparar y entregar tu paquete.';
+  const enNote = 'After you pay, send your domain and payment receipt to <SUPPORT_EMAIL> so we can prepare and deliver your pack.';
+  let out = text;
+  if (relPath === 'docs/es/index.html') {
+    out = replaceExact(
+      out,
+      `<a class="btn btn-primary" href="${mail}">Paquete listo para subir (MXN 499 IVA incluido): escríbenos</a>`,
+      `<a class="btn btn-primary" href="${url}">Pagar Fix Pack (MXN 499) en Payment provider</a>
+        <a class="btn btn-secondary" href="${mail}">O escríbenos por correo</a>`
+    );
+    out = replaceExact(
+      out,
+      `<p style="margin-top: 18px;"><a class="btn btn-primary" href="${mail}">Escríbenos a <SUPPORT_EMAIL></a></p>`,
+      `<p style="margin-top: 18px;"><a class="btn btn-primary" href="${url}">Pagar Fix Pack (MXN 499) en Payment provider</a></p>
+          <p style="margin-top: 12px;">${esNote}</p>
+          <p style="margin-top: 12px;"><a class="btn btn-secondary" href="${mail}">Escríbenos a <SUPPORT_EMAIL></a></p>`
+    );
+    out = replaceExact(
+      out,
+      'escríbenos a <a href="mailto:<SUPPORT_EMAIL>"><SUPPORT_EMAIL></a>.\n      </p>',
+      `escríbenos a <a href="mailto:<SUPPORT_EMAIL>"><SUPPORT_EMAIL></a>. ${esNote}\n      </p>`
+    );
+  } else if (relPath === 'docs/index.html') {
+    out = replaceExact(
+      out,
+      `<a class="btn btn-primary" href="${mail}">Pro coming soon or fix pack (MXN 499 IVA): write to <SUPPORT_EMAIL></a>`,
+      `<a class="btn btn-primary" href="${url}">Mexico: Fix Pack MXN 499 on Payment provider</a>
+        <a class="btn btn-secondary" href="#usdc-base">Global: 25 USDC on Base</a>
+        <a class="btn btn-secondary" href="${mail}">Or email <SUPPORT_EMAIL></a>`
+    );
+    out = replaceExact(
+      out,
+      `<p style="margin-top: 18px;"><a class="btn btn-primary" href="${mail}">Email <SUPPORT_EMAIL></a></p>`,
+      `<p style="margin-top: 18px;"><a class="btn btn-primary" href="${url}">Pay MXN 499 on Payment provider (Mexico)</a></p>
+          <p style="margin-top: 12px;">${enNote}</p>
+          <p style="margin-top: 12px;"><a class="btn btn-secondary" href="${mail}">Email <SUPPORT_EMAIL></a></p>`
+    );
+  } else if (relPath === 'README.md') {
+    out = replaceExact(
+      out,
+      '- **Support:** [<SUPPORT_EMAIL>](mailto:<SUPPORT_EMAIL>)',
+      `- **Fix Pack, Mexico (MXN 499 IVA incluido, Payment provider):** ${url} . ${enNote}\n- **Support:** [<SUPPORT_EMAIL>](mailto:<SUPPORT_EMAIL>)`
+    );
+  } else if (relPath === 'docs/llms.txt') {
+    out = replaceExact(
+      out,
+      '- [Support Email](mailto:<SUPPORT_EMAIL>): Questions and support.',
+      `- [Fix Pack MXN 499 on Payment provider (Mexico)](${url}): Self-serve payment link for the done-for-you AI-Search Fix Pack for 1 domain. ${enNote}\n- [Support Email](mailto:<SUPPORT_EMAIL>): Questions and support.`
+    );
+  } else if (relPath === 'docs/llms-full.txt') {
+    out = replaceExact(
+      out,
+      'Optional, payments are final, no income claims.',
+      `Optional, payments are final, no income claims.\n4. **Fix Pack MXN 499 IVA incluido (Mexico, Payment provider):** ${url} . ${enNote}`
+    );
+  }
+  if (out === text) throw new Error(`--mp-fixpack-url anchor not found in ${relPath}`);
+  return out;
+}
+
+function applyGumroadPro(relPath, text, url) {
+  const mail = 'mailto:<SUPPORT_EMAIL>';
+  const enProPrefix =
+    `Pro Offline + Fix-Pack Generator: USD 0 one-time payment, instant download at ${url} (cards and PayPal worldwide).`;
+  const esProPrefix =
+    `Pro Offline + Fix-Pack Generator: USD 0 pago único, descarga inmediata en ${url} (tarjetas y PayPal en todo el mundo).`;
+  let out = text;
+
+  if (relPath === 'server.json') {
+    const parsed = JSON.parse(out);
+    for (const pkg of parsed.packages || []) pkg.environmentVariables = [];
+    return JSON.stringify(parsed, null, 2) + '\n';
+  }
+  if (relPath === 'examples/geo-seo-ci.yml') {
+    out = out.replace(
+      /^( *)# Requires a one-time example\.invalid Pro License Key.*$|^( *)# Pro license key support is coming soon\.$/m,
+      `  # Works with the USD 0 offline Pro bundle: ${url}`
+    );
+    out = out.replace(/^ *#? *env:\n *#? *POLAR_LICENSE_KEY:.*\n/m, '');
+    out = out.replace(/^.*POLAR_LICENSE_KEY.*\n/gm, '');
+    return out;
+  }
+
+  // Shared coming-soon wording across EN, ES, README, llms files, CLI and MCP.
+  out = replaceExact(
+    out,
+    'Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to',
+    `${enProPrefix} For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to`
+  );
+  out = replaceExact(
+    out,
+    'Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph),',
+    `${esProPrefix} Para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph),`
+  );
+  out = replaceExact(
+    out,
+    'Pro version coming soon. Done-for-you',
+    `Pro Offline + Fix-Pack Generator: USD 0 one-time payment, instant download at ${url} (cards and PayPal worldwide). Done-for-you`
+  );
+  out = replaceExact(
+    out,
+    'Versión Pro próximamente. Paquete',
+    `Pro Offline + Fix-Pack Generator: USD 0 pago único, descarga inmediata en ${url} (tarjetas y PayPal en todo el mundo). Paquete`
+  );
+
+  out = replaceExact(
+    out,
+    'Versión Pro próximamente y paquete listo para subir:',
+    'Pro Offline USD 0 en Gumroad y paquete listo para subir:'
+  );
+  out = replaceExact(out, 'Versión Pro próximamente.', 'Pro Offline: USD 0.');
+
+  if (relPath === 'package.json') {
+    out = replaceExact(
+      out,
+      'with Pro licensing coming soon, MCP stdio server, and bilingual EN/ES HTML reports.',
+      'with Pro Offline USD 0 bundle, MCP stdio server, and bilingual EN/ES HTML reports.'
+    );
+  }
+
+  if (relPath === 'docs/index.html') {
+    out = replaceExact(out, '<h2>Free Today, Pro Soon</h2>', '<h2>Free CLI, Pro Offline USD 0, and Done-for-You Fix Pack</h2>');
+    out = replaceExact(
+      out,
+      '<a class="btn btn-secondary" href="#usdc-base">Global: 25 USDC on Base</a>',
+      `<a class="btn btn-primary" href="${url}">Get Pro Offline + Fix-Pack Generator (USD 0 one-time)</a>\n        <a class="btn btn-secondary" href="#usdc-base">Global: 25 USDC on Base</a>`
+    );
+    out = replaceExact(
+      out,
+      '      {\n        "@type": "Offer",\n        "name": "Done-for-you fix pack (MXN 499 IVA incluido, write to us)",',
+      `      {\n        "@type": "Offer",\n        "name": "Pro Offline + Fix-Pack Generator (USD 0 one-time, instant download)",\n        "price": "19",\n        "priceCurrency": "USD",\n        "availability": "https://schema.org/InStock",\n        "url": "${url}"\n      },\n      {\n        "@type": "Offer",\n        "name": "Done-for-you fix pack (MXN 499 IVA incluido, write to us)",`
+    );
+    out = replaceExact(
+      out,
+      '"name": "How do I get notified about Pro or order the done-for-you fix pack?"',
+      '"name": "How do I get Pro Offline or order the done-for-you fix pack?"'
+    );
+    out = replaceExact(
+      out,
+      '# Pro commands (--from-sitemap, --batch, --pack-dir) are coming soon.',
+      `# Pro Offline bundle (USD 0 one-time, instant download): ${url}\n# After unzip and npm install:\nnode bin/geo-seo-audit-pro.js https://example.com --from-sitemap --max-pages 250 --out-html ./site.html\nnode bin/geo-seo-audit-pro.js --batch ./urls.txt --out-csv ./batch.csv\nnode fix-pack/bin/make-fix-pack.js https://example.com --out ./fix-pack-out`
+    );
+    out = replaceExact(
+      out,
+      'Exposes <code>audit_site_geo_seo</code> (free), <code>generate_llms_txt</code> (free preview), and <code>audit_sitemap_geo_seo</code> (free up to 3 pages). Pro output is coming soon.',
+      `Exposes <code>audit_site_geo_seo</code> (free), <code>generate_llms_txt</code> (free preview), and <code>audit_sitemap_geo_seo</code> (free up to 3 pages). Full Pro output and 250-page sitemap audits are included in the <a href="${url}">USD 0 Pro Offline bundle</a>.`
+    );
+    out = replaceExact(
+      out,
+      '      <div class="grid">\n        <div class="card pricing-card">\n          <div>\n            <h3>Free CLI &amp; MCP</h3>',
+      `      <div class="grid">\n        <div class="card pricing-card featured">\n          <div>\n            <h3>Pro Offline + Fix-Pack Generator</h3>\n            <div class="price">USD 0</div>\n            <div class="price-note">One-time payment &middot; instant download &middot; cards and PayPal worldwide</div>\n            <ul>\n              <li>Offline CLI with --from-sitemap (up to 250 pages) and --batch (up to 250 URLs)</li>\n              <li>White-label EN/ES HTML, CSV, Markdown, and --pack-dir client bundles</li>\n              <li>All 3 MCP tools unlocked without a key plus local geo-fix-pack</li>\n            </ul>\n          </div>\n          <p style="margin-top: 18px;"><a class="btn btn-primary" href="${url}">Get Pro Offline (USD 0) on Gumroad</a></p>\n        </div>\n        <div class="card pricing-card">\n          <div>\n            <h3>Free CLI &amp; MCP</h3>`
+    );
+    out = replaceExact(out, '<h3>Pro &amp; Done-for-You Fix Pack</h3>', '<h3>Done-for-You Fix Pack (MXN 499)</h3>');
+    out = replaceExact(out, '<h3>Pro &amp; Fix Pack</h3>', '<h3>Pro Offline &amp; Fix Pack</h3>');
+  }
+
+  if (relPath === 'docs/es/index.html') {
+    out = replaceExact(
+      out,
+      '      <div class="cta-row">\n        <a class="btn btn-primary" href="https://mpago.li/21ELagN">Pagar Fix Pack (MXN 499) en Payment provider</a>',
+      `      <div class="cta-row">\n        <a class="btn btn-primary" href="${url}">Comprar Pro Offline + Fix-Pack Generator (USD 0)</a>\n        <a class="btn btn-primary" href="https://mpago.li/21ELagN">Pagar Fix Pack (MXN 499) en Payment provider</a>`
+    );
+    out = replaceExact(
+      out,
+      '      {\n        "@type": "Offer",\n        "name": "Paquete listo para subir (MXN 499 IVA incluido, escríbenos)",',
+      `      {\n        "@type": "Offer",\n        "name": "Pro Offline + Fix-Pack Generator (USD 0 pago único, descarga inmediata)",\n        "price": "19",\n        "priceCurrency": "USD",\n        "availability": "https://schema.org/InStock",\n        "url": "${url}"\n      },\n      {\n        "@type": "Offer",\n        "name": "Paquete listo para subir (MXN 499 IVA incluido, escríbenos)",`
+    );
+    out = replaceExact(
+      out,
+      '      <div class="grid">\n        <div class="card pricing-card featured">',
+      `      <div class="grid">\n        <div class="card pricing-card">\n          <div>\n            <h3>Pro Offline + Fix-Pack Generator</h3>\n            <div class="price">USD 0</div>\n            <div class="price-note">Pago único &middot; descarga inmediata &middot; tarjetas y PayPal</div>\n            <ul>\n              <li>CLI offline con --from-sitemap (hasta 250 páginas) y --batch (hasta 250 URLs)</li>\n              <li>Reportes HTML, CSV y Markdown con marca blanca EN/ES y --pack-dir</li>\n              <li>Las 3 herramientas MCP sin llave y el generador local geo-fix-pack</li>\n            </ul>\n          </div>\n          <p style="margin-top: 18px;"><a class="btn btn-primary" href="${url}">Comprar en Gumroad (USD 0)</a></p>\n        </div>\n        <div class="card pricing-card featured">`
+    );
+    out = replaceExact(
+      out,
+      'Escr\u00edbenos a <a href="mailto:<SUPPORT_EMAIL>"><SUPPORT_EMAIL></a> para avisarte de la Versi\u00f3n Pro o coordinar el paquete listo para subir por MXN 499 IVA incluido, pago \u00fanico, sin suscripci\u00f3n.',
+      `Compra el Pro Offline + Fix-Pack Generator por USD 0 en ${url} o escribe a <a href="mailto:<SUPPORT_EMAIL>"><SUPPORT_EMAIL></a> para coordinar el paquete listo para subir por MXN 499 IVA incluido, pago \u00fanico, sin suscripci\u00f3n.`
+    );
+    out = replaceExact(
+      out,
+      'El paquete listo para subir (MXN 499 IVA incluido) se coordina por correo. Para avisarte de la Versi\u00f3n Pro o pedir el paquete, escr\u00edbenos a <a href="mailto:<SUPPORT_EMAIL>"><SUPPORT_EMAIL></a>.',
+      `Compra el Pro Offline + Fix-Pack Generator por USD 0 en ${url} o escr\u00edbenos a <a href="mailto:<SUPPORT_EMAIL>"><SUPPORT_EMAIL></a> para coordinar el paquete listo para subir (MXN 499 IVA incluido).`
+    );
+  }
+
+  if (relPath === 'README.md') {
+    out = out.replace(
+      '# geo-seo-audit (v0.4.2)\n',
+      '# geo-seo-audit (v0.4.2)\n\n[![tlonaiagent-maker/geo-seo-audit MCP server](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit/badges/score.svg)](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit)\n[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91)\n'
+    );
+    out = replaceExact(out, '- **Pro & Fix Pack:**', '- **Pro Offline + Fix-Pack Generator (USD 0) & Fix Pack:**');
+    out = replaceExact(
+      out,
+      `- **Pro Offline + Fix-Pack Generator (USD 0) & Fix Pack:** Pro Offline + Fix-Pack Generator: USD 0 one-time payment, instant download at ${url} (cards and PayPal worldwide). For the done-for-you fix pack`,
+      `- **Pro Offline + Fix-Pack Generator (USD 0 one-time, instant download):** ${url} (cards and PayPal worldwide). For the done-for-you fix pack`
+    );
+    out = replaceExact(
+      out,
+      '### Pro Version (Coming Soon)\n',
+      `### Pro Offline + Fix-Pack Generator (USD 0 Gumroad)\n\nGet the instant-download offline bundle at ${url} (cards and PayPal worldwide). No license key is needed inside the bundle.\n\n\`\`\`bash\n# After unzip and npm install:\nnode bin/geo-seo-audit-pro.js https://example.com --from-sitemap --max-pages 250 --out-html ./site.html\nnode bin/geo-seo-audit-pro.js --batch ./urls.txt --out-csv ./batch.csv\nnode fix-pack/bin/make-fix-pack.js https://example.com --out ./fix-pack-out\n\`\`\`\n`
+    );
+    out = replaceExact(out, 'Full Pro output is coming soon.', `Full Pro output is included in the USD 0 offline bundle at ${url}.`);
+    out = replaceExact(out, 'Pro up to 250 pages is coming soon).', `up to 250 pages in the USD 0 offline bundle at ${url}).`);
+    out = replaceExact(out, '- **Pro Version & Done-for-You Fix Pack:**', '- **Pro Offline + Fix-Pack Generator (USD 0) & Done-for-You Fix Pack:**');
+    out = replaceExact(out, '- **Versi\u00f3n Pro pr\u00f3ximamente y paquete listo para subir:**', '- **Pro Offline USD 0 en Gumroad y paquete listo para subir:**');
+  }
+
+  if (relPath === 'docs/llms.txt') {
+    out = replaceExact(
+      out,
+      '- [Pro version and fix pack](mailto:<SUPPORT_EMAIL>):',
+      `- [Pro Offline + Fix-Pack Generator (USD 0 one-time, instant download)](${url}): Offline CLI and MCP bundle with --from-sitemap (up to 250 pages), --batch (up to 250 URLs), --pack-dir white-label EN/ES reports, all 3 MCP tools, and the local geo-fix-pack generator. Works with cards and PayPal worldwide.`
+    );
+    out = out.replace(
+      `Works with cards and PayPal worldwide. Pro Offline + Fix-Pack Generator: USD 0 one-time payment, instant download at ${url} (cards and PayPal worldwide). For the done-for-you fix pack`,
+      'Works with cards and PayPal worldwide. For the done-for-you fix pack'
+    );
+  }
+
+  if (relPath === 'docs/llms-full.txt') {
+    out = replaceExact(out, '- `--from-sitemap`: Pro whole-site crawl (coming soon).', '- `--from-sitemap`: whole-site crawl in the USD 0 offline Pro bundle (up to 250 pages).');
+    out = replaceExact(out, '- `--max-pages <n>`: maximum pages to crawl in `--from-sitemap` mode (coming soon).', '- `--max-pages <n>`: maximum pages to crawl in `--from-sitemap` mode.');
+    out = replaceExact(out, '- `--batch <file>`: Pro batch mode (coming soon).', '- `--batch <file>`: batch mode for up to 250 URLs in the USD 0 offline Pro bundle.');
+    out = replaceExact(out, '- `--out-html <file>`, `--out-csv <file>`, `--out-md <file>`, `--out-robots <file>`: Pro file exports (coming soon).', '- `--out-html <file>`, `--out-csv <file>`, `--out-md <file>`, `--out-robots <file>`: file exports in the USD 0 offline Pro bundle.');
+    out = replaceExact(out, '- `--pack-dir <dir>`: Pro client delivery folder (coming soon).', '- `--pack-dir <dir>`: white-label client delivery folder in the USD 0 offline Pro bundle.');
+    out = replaceExact(out, '- `--brand <name>`: white-label brand header for Pro exports (coming soon).', '- `--brand <name>`: white-label brand header for offline Pro exports.');
+    out = replaceExact(out, '- `audit_sitemap_geo_seo`: Discovers and audits same-origin pages from `/sitemap.xml` (free for up to 3 pages; Pro up to 250 pages is coming soon).', `- \`audit_sitemap_geo_seo\`: Discovers and audits same-origin pages from \`/sitemap.xml\` (free for up to 3 pages; up to 250 pages in the USD 0 offline Pro bundle at ${url}).`);
+    out = replaceExact(out, '- `--pro-key <key>`: reserved for the coming Pro version; no license keys are issued today.', '- `--pro-key <key>`: optional in the public free CLI. The paid USD 0 offline bundle at ' + url + ' needs no key.');
+    out = replaceExact(out, '- `--verify-key`: validates a Pro key without a target URL (reserved for the coming Pro version).', '- `--verify-key`: validates offline Pro status without a target URL in the paid offline bundle.');
+    out = replaceExact(out, '## Pro Version & Fix Pack', '## Pro Offline Bundle & Fix Pack');
+    out = out.replace(
+      /^2\. \*\*Pro & Done-for-You Fix Pack:\*\*[^\n]*$/m,
+      `2. **Pro Offline + Fix-Pack Generator (USD 0 one-time, instant download):** ${url} . Works with cards and PayPal worldwide. Includes offline --from-sitemap (up to 250 pages), --batch (up to 250 URLs), --pack-dir white-label EN/ES reports, all 3 MCP tools, and the local geo-fix-pack generator. For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to <SUPPORT_EMAIL> (mailto:<SUPPORT_EMAIL>).`
+    );
+  }
+
+  if (relPath === 'docs/base-defi-benchmark.html') {
+    const anchor =
+      '        <p>Mexico or email option: MXN 499 IVA incluido, write to <a href="mailto:<SUPPORT_EMAIL>"><SUPPORT_EMAIL></a>.</p>';
+    const addition = `\n        <p>Self-serve instant download: <a href="${url}">geo-seo-audit Pro Offline + Fix-Pack Generator (USD 0 one-time, cards and PayPal worldwide)</a>.</p>`;
+    if (out.includes(anchor) && !out.includes(`href="${url}"`)) {
+      out = out.replace(anchor, `${anchor}${addition}`);
+    }
+  }
+
+  if (relPath === 'bin/geo-seo-audit.js') {
+    out = replaceExact(
+      out,
+      '--pro-key <key>       Pro License Key (Pro features are coming soon)',
+      `--pro-key <key>       Optional Pro key (the USD 0 offline bundle at ${url} needs no key)`
+    );
+    out = replaceExact(
+      out,
+      'Pro features are coming soon. No Pro license keys are issued today.',
+      `Download the USD 0 offline Pro bundle at ${url}. The paid offline bundle is unlocked without a key.`
+    );
+  }
+
+  if (relPath === 'src/mcp-server.js') {
+    out = replaceExact(
+      out,
+      'Full Pro output is coming soon.',
+      `Full Pro output is included in the USD 0 offline bundle at ${url}.`
+    );
+    out = replaceExact(
+      out,
+      'Optional Pro license key (Pro features are coming soon).',
+      'Optional Pro license key (the paid offline bundle needs no key).'
+    );
+    out = replaceExact(
+      out,
+      'Free for up to 3 pages; Pro up to 250 pages is coming soon.',
+      `Free for up to 3 pages; up to 250 pages in the USD 0 offline bundle at ${url}.`
+    );
+    out = replaceExact(
+      out,
+      'audit_sitemap_geo_seo is free for up to 3 sitemap pages. Pro up to 250 pages is coming soon.',
+      `audit_sitemap_geo_seo is free for up to 3 sitemap pages. The USD 0 offline Pro bundle at ${url} audits up to 250 pages.`
+    );
+  }
+
+  const comingSoonRe = /coming soon|pr\u00f3ximamente|proximamente/i;
+  if (relPath !== 'src/config.js' && comingSoonRe.test(out)) {
+    const line = out.split('\n').find((l) => comingSoonRe.test(l));
+    throw new Error(`--gumroad-pro-url transform left coming-soon copy in ${relPath}: ${line}`);
+  }
+  return out;
+}
+
 export async function configureLaunch(opts) {
   const errors = validateOptions(opts);
   if (errors.length > 0) {
@@ -1140,6 +1494,12 @@ export async function configureLaunch(opts) {
     const fullPath = path.join(opts.dir, relPath);
     const original = await fs.readFile(fullPath, 'utf8');
     let updated = freeLaunch ? applyFreeLaunchTransforms(relPath, original) : original;
+    if (freeLaunch && opts.mpFixpackUrl && FREE_LAUNCH_FILES_WITH_MAILTO.includes(relPath)) {
+      updated = applyMpFixpack(relPath, updated, opts.mpFixpackUrl);
+    }
+    if (freeLaunch && opts.gumroadProUrl) {
+      updated = applyGumroadPro(relPath, updated, opts.gumroadProUrl);
+    }
     let count = 0;
 
     if (freeLaunch && relPath !== 'src/config.js' && /<(POLAR_CHECKOUT_URL|MERCADO_PAGO_URL)>/.test(updated)) {
@@ -1160,7 +1520,9 @@ export async function configureLaunch(opts) {
     }
 
     if (freeLaunch) {
-      if (FREE_LAUNCH_FORBIDDEN_URL_RE.test(updated)) {
+      let forbiddenScan = opts.mpFixpackUrl ? updated.split(opts.mpFixpackUrl).join('') : updated;
+      if (opts.gumroadProUrl) forbiddenScan = forbiddenScan.split(opts.gumroadProUrl).join('');
+      if (FREE_LAUNCH_FORBIDDEN_URL_RE.test(forbiddenScan)) {
         throw new Error(`Free launch mode left a checkout URL in ${relPath}`);
       }
       if (FREE_LAUNCH_FILES_WITH_MAILTO.includes(relPath) && !/mailto:/i.test(updated)) {
@@ -1182,7 +1544,10 @@ export async function configureLaunch(opts) {
         if (err?.code === 'ENOENT') continue;
         throw err;
       }
-      const updated = applyFreeLaunchTransforms(relPath, original);
+      let updated = applyFreeLaunchTransforms(relPath, original);
+      if (opts.gumroadProUrl && (relPath === 'bin/geo-seo-audit.js' || relPath === 'src/mcp-server.js' || relPath === 'examples/geo-seo-ci.yml')) {
+        updated = applyGumroadPro(relPath, updated, opts.gumroadProUrl);
+      }
       extraPlanned.push({ relPath, fullPath, original, updated, replacementsCount: 0 });
     }
   }
