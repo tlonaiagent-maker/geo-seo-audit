@@ -4,7 +4,7 @@
   "name": "geo-seo-audit",
   "title": "GEO, AI Search & llms.txt Technical SEO Auditor",
   "description": "Audit public websites over plain HTTP for AI Search readiness (GEO), llms.txt compliance, AI-crawler robots.txt rules, sitemap.xml, JSON-LD structured data, and core SEO. Generates ready-to-upload llms.txt and EN/ES reports with zero proxies and zero browsers.",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "buildTag": "latest",
   "meta": {
     "templateId": "js-start"
