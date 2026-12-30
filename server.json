@@ -3,7 +3,7 @@
   "name": "io.github.tlonaiagent-maker/geo-seo-audit",
   "title": "GEO & Technical SEO Audit",
   "description": "Plain-HTTP GEO, AI-crawler robots.txt, sitemap, JSON-LD, and llms.txt technical SEO MCP server.",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "websiteUrl": "https://tlonaiagent-maker.github.io/geo-seo-audit/",
   "repository": {
     "url": "https://github.com/tlonaiagent-maker/geo-seo-audit",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "geo-seo-audit",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "runtimeHint": "npx",
       "packageArguments": [
         {
