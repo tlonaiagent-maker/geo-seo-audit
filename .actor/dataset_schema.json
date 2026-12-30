@@ -44,7 +44,7 @@
       },
       "llmsTxt": {
         "type": "object",
-        "description": "Structured /llms.txt audit fields (v0.4.2): present, specCompliant, hasH1, hasBlockquote, hasH2Sections, markdownLinkCount, title.",
+        "description": "Structured /llms.txt audit fields (v0.4.3): present, specCompliant, hasH1, hasBlockquote, hasH2Sections, markdownLinkCount, title.",
         "properties": {
           "present": {
             "type": "boolean"
@@ -90,7 +90,7 @@
       },
       "sitemap": {
         "type": "object",
-        "description": "Structured sitemap audit fields (v0.4.2): reachable, validXml, isSitemapIndex, urlCountSampled.",
+        "description": "Structured sitemap audit fields (v0.4.3): reachable, validXml, isSitemapIndex, urlCountSampled.",
         "properties": {
           "reachable": {
             "type": "boolean"
