@@ -1,5 +1,6 @@
 # geo-seo-audit (v0.4.2)
 
+[![tlonaiagent-maker/geo-seo-audit MCP server](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit/badges/score.svg)](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tlonaiagent-maker-geo-seo-audit-fd8a4c91)
 
 Plain-HTTP AI-crawler `/robots.txt`, Technical SEO, XML sitemap, JSON-LD schema, and `llmstxt.org` compliance auditor and generator. Runs on Node.js 22+ with zero headless browsers, zero proxies, and one runtime dependency (`cheerio`).
@@ -8,19 +9,10 @@ Plain-HTTP AI-crawler `/robots.txt`, Technical SEO, XML sitemap, JSON-LD schema,
 - **2026 Global + Mexico Benchmark Study (N=30):** https://tlonaiagent-maker.github.io/geo-seo-audit/benchmark-2026.html
 - **Base DeFi AI-Search Benchmark (240 protocol sites):** https://tlonaiagent-maker.github.io/geo-seo-audit/base-defi-benchmark.html
 - **Source Code:** https://github.com/tlonaiagent-maker/geo-seo-audit
-- **Cloud Actor (Apify Store):** https://apify.com/aitlonstudio/geo-seo-audit
-- **Pro & Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
+- **Apify Store (Cloud Actor):** https://apify.com/aitlonstudio/geo-seo-audit
+- **Pro Offline + Fix-Pack Generator (USD 19 one-time, instant download):** https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
 - **Fix Pack, Mexico (MXN 499 IVA incluido, Mercado Pago):** https://mpago.li/21ELagN . After you pay, send your domain and payment receipt to tlonai.agent@gmail.com so we can prepare and deliver your pack.
 - **Support:** [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com)
-
-## Glama MCP Server Listing
-
-[![tlonaiagent-maker/geo-seo-audit MCP server](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit/badges/score.svg)](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit)
-
-Browse `geo-seo-audit` on [Glama MCP Servers](https://glama.ai/mcp/servers/tlonaiagent-maker/geo-seo-audit) before installing so you can:
-
-- browse the server's tools and check its quality score
-- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Verified Plain-HTTP Benchmarks (2026-12-26)
 
@@ -43,12 +35,12 @@ For any public website URL, `geo-seo-audit` fetches the homepage, `/robots.txt`,
 Run directly with `npx` on Node.js 22+ (no global install needed):
 
 ```bash
-npx github:tlonaiagent-maker/geo-seo-audit https://example.com
-npx github:tlonaiagent-maker/geo-seo-audit https://example.com --json
-npx github:tlonaiagent-maker/geo-seo-audit https://bitso.com --lang es
+npx -y geo-seo-audit https://example.com
+npx -y geo-seo-audit https://example.com --json
+npx -y geo-seo-audit https://bitso.com --lang es
 
 # Print copy-paste MCP config JSON (claude, cursor, vscode, windsurf)
-npx github:tlonaiagent-maker/geo-seo-audit --mcp-config claude
+npx -y geo-seo-audit --mcp-config claude
 ```
 
 ### CI / CD Regression Gate (Free)
@@ -56,22 +48,31 @@ npx github:tlonaiagent-maker/geo-seo-audit --mcp-config claude
 Block deploys that accidentally disallow `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, or `CCBot` in `/robots.txt`, or drop below your target score. CI gate failures exit cleanly with code **`3`**:
 
 ```bash
-npx github:tlonaiagent-maker/geo-seo-audit https://example.com --fail-under 80 --fail-on-ai-block
+npx -y geo-seo-audit https://example.com --fail-under 80 --fail-on-ai-block
 ```
 
 A copy-paste GitHub Actions workflow template for the free single-URL check is included at `examples/geo-seo-ci.yml`.
 
-### Pro Version (Coming Soon)
+### Pro Offline + Fix-Pack Generator (USD 19 Gumroad)
 
-Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
+Get the instant-download offline bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). No license key is needed inside the bundle.
+
+```bash
+# After unzip and npm install:
+node bin/geo-seo-audit-pro.js https://example.com --from-sitemap --max-pages 250 --out-html ./site.html
+node bin/geo-seo-audit-pro.js --batch ./urls.txt --out-csv ./batch.csv
+node fix-pack/bin/make-fix-pack.js https://example.com --out ./fix-pack-out
+```
+
+Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
 
 ## MCP Stdio Server (Claude Desktop, Cursor, Windsurf)
 
-Start the JSON-RPC 2.0 MCP stdio server with `npx github:tlonaiagent-maker/geo-seo-audit --mcp`. It exposes three tools:
+Start the JSON-RPC 2.0 MCP stdio server with `npx -y geo-seo-audit --mcp`. It exposes three tools:
 
 - `audit_site_geo_seo`: Free single-URL GEO and Technical SEO audit.
-- `generate_llms_txt`: Generates an `llmstxt.org`-compliant `/llms.txt` draft and `/robots.txt` AI-crawler patch. Full Pro output is coming soon.
-- `audit_sitemap_geo_seo`: Discovers and audits same-origin pages from `/sitemap.xml` (free for up to 3 pages; Pro up to 250 pages is coming soon).
+- `generate_llms_txt`: Generates an `llmstxt.org`-compliant `/llms.txt` draft and `/robots.txt` AI-crawler patch. Full Pro output is included in the USD 19 offline bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro.
+- `audit_sitemap_geo_seo`: Discovers and audits same-origin pages from `/sitemap.xml` (free for up to 3 pages; up to 250 pages in the USD 19 offline bundle at https://tlonai.gumroad.com/l/geo-seo-audit-pro).
 
 Add this snippet to your MCP client config (`Claude Desktop`, `Cursor`, or `Windsurf`):
 
@@ -80,7 +81,7 @@ Add this snippet to your MCP client config (`Claude Desktop`, `Cursor`, or `Wind
   "mcpServers": {
     "geo-seo-audit": {
       "command": "npx",
-      "args": ["github:tlonaiagent-maker/geo-seo-audit", "--mcp"]
+      "args": ["-y", "geo-seo-audit", "--mcp"]
     }
   }
 }
@@ -89,14 +90,14 @@ Add this snippet to your MCP client config (`Claude Desktop`, `Cursor`, or `Wind
 ## Pricing & Offers
 
 - **Free CLI, CI Gate & MCP (USD 0 / MXN 0):** Single-URL GEO and Technical SEO audit in terminal, JSON, or Markdown output, CI regression gates (`--fail-under`, `--fail-on-ai-block`), GitHub Actions workflow template (`examples/geo-seo-ci.yml`), plus the `audit_site_geo_seo` MCP tool.
-- **Pro Version & Done-for-You Fix Pack:** Pro version coming soon. To get notified, or for the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
+- **Pro Offline + Fix-Pack Generator (USD 19) & Done-for-You Fix Pack:** Pro Offline + Fix-Pack Generator: USD 19 one-time payment, instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro (cards and PayPal worldwide). For the done-for-you fix pack (MXN 499 IVA incluido, we write your llms.txt, structured data and Open Graph tags), write to [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
 
 ## Resumen en Español (México y LatAm)
 
 `geo-seo-audit` audita cualquier sitio web público por HTTP plano (sin navegadores pesados ni proxies) para revisar bloqueo de bots de IA en `/robots.txt`, SEO técnico HTML, `/sitemap.xml`, datos estructurados JSON-LD y cumplimiento `llmstxt.org`.
 
-- **Auditoría gratuita:** Ejecuta `npx github:tlonaiagent-maker/geo-seo-audit https://tusitio.mx --lang es` desde tu terminal.
-- **Versión Pro próximamente y paquete listo para subir:** Versión Pro próximamente. Para avisarte, o para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
+- **Auditoría gratuita:** Ejecuta `npx -y geo-seo-audit https://tusitio.mx --lang es` desde tu terminal.
+- **Pro Offline USD 19 en Gumroad y paquete listo para subir:** Pro Offline + Fix-Pack Generator: USD 19 pago único, descarga inmediata en https://tlonai.gumroad.com/l/geo-seo-audit-pro (tarjetas y PayPal en todo el mundo). Para el paquete listo para subir (MXN 499 IVA incluido: escribimos tu llms.txt, datos estructurados y etiquetas Open Graph), escríbenos a [tlonai.agent@gmail.com](mailto:tlonai.agent@gmail.com).
 
 ## Direct Self-Serve Option: USDC on Base (Optional)
 

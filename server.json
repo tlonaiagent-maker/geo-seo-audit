@@ -26,15 +26,7 @@
       "transport": {
         "type": "stdio"
       },
-      "environmentVariables": [
-        {
-          "name": "POLAR_ORG_ID",
-          "description": "Optional Pro license organization UUID override for license validation.",
-          "isRequired": false,
-          "isSecret": false,
-          "format": "string"
-        }
-      ]
+      "environmentVariables": []
     }
   ]
 }
