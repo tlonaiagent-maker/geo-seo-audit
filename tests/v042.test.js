@@ -66,7 +66,7 @@ test('v0.4.2-1: parseArgs supports --verify-key and --mcp-config clients, defaul
   assert.equal(parseArgs(['--mcp-config', 'cursor']).mcpConfig, 'cursor');
   assert.equal(parseArgs(['--mcp-config=vscode']).mcpConfig, 'vscode');
   assert.equal(parseArgs(['--mcp-config', 'windsurf']).mcpConfig, 'windsurf');
-  assert.equal(CLI_VERSION, '0.4.2');
+  assert.equal(CLI_VERSION, '0.4.3');
 });
 
 test('v0.4.2-2: --mcp-config emits valid JSON for claude, cursor, vscode, and windsurf and rejects unknown clients with exit 1', async () => {
@@ -164,7 +164,7 @@ test('v0.4.2-4: --verify-key --json validates a key without a target URL, exits 
     assert.deepEqual(payload, {
       valid: true,
       package: 'geo-seo-audit',
-      version: '0.4.2',
+      version: '0.4.3',
       reason: 'ok',
       status: 'granted',
       orgIdConfigured: true,
@@ -239,7 +239,7 @@ test('v0.4.2-6: --verify-key human summary redacts raw key from server error and
     });
     assert.equal(res.exitCode, 2);
     assert.match(res.stdout, /License check: INVALID/);
-    assert.match(res.stdout, /Package: geo-seo-audit v0\.4\.2/);
+    assert.match(res.stdout, /Package: geo-seo-audit v0\.4\.3/);
     assert.match(res.stdout, /Reason: invalid_license_key/);
     assert.match(res.stdout, /Detail: body\.key: /);
     assert.equal(res.stdout.includes('[object Object]'), false);
@@ -252,7 +252,7 @@ test('v0.4.2-6: --verify-key human summary redacts raw key from server error and
 
   const summary = formatVerifyKeySummary(
     { valid: false, reason: 'invalid_license_key', message: 'bad key SECRET-123', status: null },
-    { packageName: 'geo-seo-audit', version: '0.4.2', orgIdConfigured: false, benefitIdConfigured: false, secret: 'SECRET-123' }
+    { packageName: 'geo-seo-audit', version: '0.4.3', orgIdConfigured: false, benefitIdConfigured: false, secret: 'SECRET-123' }
   );
   assert.equal(summary.includes('SECRET-123'), false);
   assert.equal(buildVerifyKeyPayload({ valid: true, reason: 'ok', status: 'granted' }, { orgIdConfigured: true }).orgIdConfigured, true);
@@ -272,14 +272,14 @@ test('v0.4.2-7: EN docs, README, llms-full, package metadata, and SERVER_INFO ar
     assert.ok(doc.includes('--mcp-config claude'), 'missing --mcp-config claude quickstart line');
     assert.equal(doc.includes('\u2014'), false);
   }
-  assert.ok(llmsFull.includes('geo-seo-audit v0.4.2'));
+  assert.ok(llmsFull.includes('geo-seo-audit v0.4.3'));
   assert.ok(llmsFull.includes('--verify-key'));
   assert.ok(llmsFull.includes('--mcp-config'));
-  assert.ok(esDocs.includes('v0.4.2'));
-  assert.equal(pkg.version, '0.4.2');
-  assert.equal(serverJson.version, '0.4.2');
-  assert.equal(serverJson.packages[0].version, '0.4.2');
-  assert.equal(actor.version, '0.4.2');
+  assert.ok(esDocs.includes('v0.4.3'));
+  assert.equal(pkg.version, '0.4.3');
+  assert.equal(serverJson.version, '0.4.3');
+  assert.equal(serverJson.packages[0].version, '0.4.3');
+  assert.equal(actor.version, '0.4.3');
   assert.deepEqual(Object.keys(pkg.dependencies), ['cheerio']);
 });
 
@@ -378,7 +378,7 @@ test('v0.4.2-9: geo-seo-audit Dockerfile, actor manifest, and schemas stay valid
   const dockerfile = await fs.readFile(path.join(ROOT, 'Dockerfile'), 'utf8');
 
   assert.equal(actor.name, 'geo-seo-audit');
-  assert.equal(actor.version, '0.4.2');
+  assert.equal(actor.version, '0.4.3');
   assert.equal(actor.inputSchema, './input_schema.json');
   const out = JSON.parse(await fs.readFile(path.join(ROOT, '.actor/output_schema.json'), 'utf8'));
   assert.equal(actor.outputSchema, './output_schema.json');
