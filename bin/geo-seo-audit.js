@@ -27,7 +27,7 @@ import { validatePolarLicenseKey } from '../src/license.js';
 import { startMcpStdioServer } from '../src/mcp-server.js';
 
 export const CLI_VERSION = '0.4.2';
-export const PACKAGE_NAME = 'geo-seo-audit';
+export const PACKAGE_NAME = 'github:tlonaiagent-maker/geo-seo-audit';
 export const MCP_LICENSE_PLACEHOLDER = '<YOUR_PRO_KEY>';
 export const SUPPORTED_MCP_CLIENTS = ['claude', 'cursor', 'vscode', 'windsurf'];
 
@@ -41,12 +41,11 @@ export function buildMcpConfig(client = 'claude', packageName = PACKAGE_NAME) {
   const serverEntry = {
     command: 'npx',
     args: ['-y', packageName, '--mcp'],
-    env: { POLAR_LICENSE_KEY: MCP_LICENSE_PLACEHOLDER },
   };
   if (normalized === 'vscode') {
     return {
       servers: {
-        [packageName]: {
+        ['geo-seo-audit']: {
           type: 'stdio',
           ...serverEntry,
         },
@@ -55,7 +54,7 @@ export function buildMcpConfig(client = 'claude', packageName = PACKAGE_NAME) {
   }
   return {
     mcpServers: {
-      [packageName]: serverEntry,
+      ['geo-seo-audit']: serverEntry,
     },
   };
 }
