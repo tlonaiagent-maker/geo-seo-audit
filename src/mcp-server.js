@@ -7,8 +7,26 @@ import { validatePolarLicenseKey } from './license.js';
 export const MCP_PROTOCOL_VERSION = '2024-11-05';
 export const SERVER_INFO = {
   name: 'geo-seo-audit',
-  version: '0.4.2',
+  version: '0.4.3',
 };
+
+// Upgrade copy for audit_site_geo_seo. configure-launch.js rewrites these three constants per launch mode.
+const AUDIT_PRO_NOTE =
+  'Pro Offline + Fix-Pack Generator (up to 250 sitemap URLs, white-label HTML/CSV reports, ready-to-upload llms.txt + JSON-LD fix-pack, no license key needed): USD 19 one-time instant download at https://tlonai.gumroad.com/l/geo-seo-audit-pro';
+const AUDIT_USDC_NOTE = 'Or pay 25 USDC on Base (wallet 0x211b94e1569c80B6ECDa09F564de9C7250725361) at';
+const AUDIT_MP_NOTE = 'Mexico (Fix Pack MXN 499 IVA incluido): https://mpago.li/21ELagN';
+
+export function buildAuditUpgradeNote(launchConfig = LAUNCH_CONFIG) {
+  const links = getConfiguredLaunchLinks(launchConfig);
+  const parts = [AUDIT_PRO_NOTE];
+  if (links.polarCheckoutUrl) parts.push(`Get Pro: ${links.polarCheckoutUrl}`);
+  if (AUDIT_USDC_NOTE) {
+    parts.push(links.websiteUrl ? `${AUDIT_USDC_NOTE}: ${links.websiteUrl}#usdc-base` : AUDIT_USDC_NOTE);
+  }
+  if (AUDIT_MP_NOTE) parts.push(AUDIT_MP_NOTE);
+  if (links.websiteUrl) parts.push(`Docs & benchmarks: ${links.websiteUrl}`);
+  return parts.join(' ');
+}
 
 export const MCP_TOOLS = [
   {
@@ -79,7 +97,7 @@ export const MCP_TOOLS = [
         },
         proKey: {
           type: 'string',
-          description: 'Optional Pro license key (GEO-*) for the coming Pro tier.',
+          description: 'Optional Pro license key (GEO-*). The free CLI and MCP server need no key.',
         },
         organizationId: {
           type: 'string',
@@ -172,12 +190,13 @@ export async function handleMcpRequest(message, deps = {}) {
         const audit = await auditSiteFn(args.url, {
           timeoutMs: args.timeoutMs || 12000,
         });
+        const auditPayload = audit.error ? audit : { ...audit, upgradeNote: buildAuditUpgradeNote(launchConfig) };
         return {
           jsonrpc: '2.0',
           id,
           result: {
             isError: Boolean(audit.error),
-            content: [{ type: 'text', text: JSON.stringify(audit, null, 2) }],
+            content: [{ type: 'text', text: JSON.stringify(auditPayload, null, 2) }],
           },
         };
       }
