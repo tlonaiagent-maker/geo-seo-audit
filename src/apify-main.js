@@ -1,4 +1,4 @@
-// Apify Actor entrypoint for geo-seo-audit v0.4.2.
+// Apify Actor entrypoint for geo-seo-audit v0.4.3.
 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
