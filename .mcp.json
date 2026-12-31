@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "geo-seo-audit": {
+      "command": "npx",
+      "args": ["-y", "github:tlonaiagent-maker/geo-seo-audit", "--mcp"]
+    }
+  }
+}
